@@ -2,6 +2,39 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
+      "id": "app-d800668aea44f288b9",
+      "name": "PAYMENT SYSTEM PRO",
+      "category": "Business",
+      "status": "paid",
+      "description": "Developed by Media-xourceStreamlined bill payment, e-loading, and receipt management built for fast-moving payment centers and small businesses.Software DescriptionPAYMENT SYSTEM PRO is a modern, web-based transaction management application designed for bills payment outlets, e-loading stations, and front-desk service counters. It brings utility and merchant bill payments, prepaid load sales, receipt generation, and core administration into one clean, full-width workspace so tellers can record transactions quickly and keep organized logs without cluttered spreadsheets.   Built with a responsive light-and-dark interface, monospaced numeric formatting for clear financial reading, and a lightweight PHP and JSON storage layer, PAYMENT SYSTEM PRO adapts smoothly across desktop, tablet, and mobile screens while offering straightforward branding, credential, and license management from a dedicated Admin panel.",
+      "features": [
+        "Bill Payments Module: Record utility and merchant payments with fields for biller, customer name, auto-filled date and time, receipt number, account/reference number, amount paid, convenience fee, auto-calculated total amount, contact number, teller, and remarks.",
+        "E-Loading Module: Log prepaid load and digital top-up orders with service selection, customer details, load/product purchased, amount and fee breakdown, total amount readout, contact number, teller, and remarks.",
+        "Custom Billers & Services Management: Add or remove billers and e-loading services directly from each form through quick-action modal dialogs.",
+        "Receipt Generation (Print & PDF): Generate receipts immediately through an action dialog supporting direct printing and PDF download (powered by jsPDF and html2canvas), backed by a print-friendly layout stylesheet.",
+        "Sequential Receipt Numbering & Local Data Storage: Track the latest receipt number and store transaction and registration records using lightweight PHP and JSON endpoints (save.php, save_receipt.php, save_rg.php, and create_img_dir.php).",
+        "Transaction Search & Ledger Views: Browse organized bill payment and e-loading tables with dedicated search bars to quickly locate records by biller, service, customer, product, or receipt number.",
+        "CSV Export: Export Bill Payment and E-Loading transaction records to CSV files for reporting, bookkeeping, or backup.",
+        "Protected Record Deletion: Remove individual entries or clear a full transaction category through dedicated confirmation prompts.",
+        "White-Label Branding & Theme Controls: Customize the application display name and app icon URL from the Admin tab, and toggle between clean Light Mode and Obsidian Dark Mode.",
+        "Full-Width Modern Interface: Edge-to-edge responsive layout with a unified top navigation bar, grouped transaction forms, highlighted total summary readouts, and tabular monospaced figures for dates, IDs, receipt numbers, and currency amounts.",
+        "License Activation & Status Tracking: Built-in license key activation screen on setup plus an Admin License Information panel displaying activation and expiration dates.",
+        "Admin Authentication & Security Controls: Guided initial admin credential setup, login and logout screens, and the ability to update the admin username and password from the Admin panel.",
+        "Safeguarded Factory Reset: Erase all stored transactions, settings, and license data from the Admin tab with a confirmation dialog that requires typing RESET to proceed.",
+        "More Information: For additional features or details not listed above, please click Contact Us in the footer."
+      ],
+      "icon": "assets/icons/de4efaac4388d02ff2.png",
+      "screenshots": [
+        "assets/screenshots/7f2bedc02da4f49828.webp",
+        "assets/screenshots/57cdb81bd8d52a5c4e.webp",
+        "assets/screenshots/6480a07244602a1564.webp",
+        "assets/screenshots/20b6a10dbcd675fa7b.webp"
+      ],
+      "video": "",
+      "php": 6000,
+      "usd": 80
+    },
+    {
       "id": "app-0550f8ed6debab4fdc",
       "name": "MXC Inventory Suite Pro",
       "category": "Business",
