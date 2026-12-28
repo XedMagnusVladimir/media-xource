@@ -182,17 +182,30 @@ p+=btn(_0x235+1,_0x1a9('ChevronRight'),'Next page');
 _0x19b('#pages').innerHTML=p;
 _0x22e?.selection?.(found,visible,JSON.stringify([_0x243,_0x227,_0x24a]));
 }
+// Some projects use their download URL as their support or project page too.
+function showRelatedLink(app,url){
+  const link=_0x1fd(url);
+  return !!link && !(app.buttonDisabled===true && link===_0x1fd(app.download));
+}
 function _0x2d6(a){
 const ext=u=>`href="${_0x1a2(_0x1fd(u))}" target="_blank" rel="noopener noreferrer"`;
 const actions=(buttons,content,kind='free-notice')=>`<div class="detail-cta-row">${buttons}</div><div class="notice-box ${kind}">${_0x1a9(kind==='paid-warning'?'CircleAlert':'Info',20)}<div>${content}</div></div>`;
 if(a.status==='soon')return '<div class="notice-box free-notice">'+_0x1a9('Clock')+'<div>This app is coming soon. Check back for its release.</div></div>';
+const paused=a.buttonDisabled===true;
+const locked=label=>`<button class="primary detail-cta-btn" type="button" disabled>${_0x1a9('LockKeyhole',18)} ${label}</button>`;
+if(paused && a.status==='paid')return actions(locked('Buy Now — '+_0x1e1(a)),
+'Purchases are temporarily unavailable.','paid-warning');
 if(a.status==='paid')return actions(`<a class="primary detail-cta-btn" ${_0x1ef('order',a)}>${_0x1a9('Mail')} Buy Now — ${_0x1e1(a)}</a><button class="secondary" data-act="copy">${_0x1a9('Copy',17)} Copy email</button>`,
 'Since this website do not keep track of user data, please check your email for your download link if you have already paid for this software. If you are buying this for the first time, process the email by clicking the buy button and wait for our reply. This website DOES NOT collect payment information.','paid-warning');
-const get=`<a class="primary detail-cta-btn getapp" ${ext(a.download)}>${_0x1a9('Download')} ${a.status==='foss'?'Official download':'Download'}</a>`;
+const label=a.status==='foss'?'Official download':'Download';
+const get=paused?locked(label):`<a class="primary detail-cta-btn getapp" ${ext(a.download)}>${_0x1a9('Download')} ${label}</a>`;
+const pausedText='Downloads are temporarily unavailable.';
 if(a.status==='foss'){
-return actions(get+`<a class="secondary" ${ext(a.support)}>${_0x1a9('LifeBuoy',18)} Developer support</a>`,
-`<strong>Third-party software.</strong> ${_0x1a2(a.name)} is developed and maintained by ${_0x1a2(a.publisher)}. Media-Xource promotes this app only. We do not host its files or provide technical support. For download, installation or usage issues, <a ${ext(a.support)}>contact the developer or project support team</a>.`);
+const support=showRelatedLink(a,a.support);
+return actions(get+(support?`<a class="secondary" ${ext(a.support)}>${_0x1a9('LifeBuoy',18)} Developer support</a>`:''),
+`${paused?'<strong>'+pausedText+'</strong><br>':''}<strong>Third-party software.</strong> ${_0x1a2(a.name)} is developed and maintained by ${_0x1a2(a.publisher)}. Media-Xource promotes this app only. We do not host its files or provide technical support.${support?` For download, installation or usage issues, <a ${ext(a.support)}>contact the developer or project support team</a>.`:''}`);
 }
+if(paused)return actions(get,pausedText);
 return actions(get,`This website does not host files on its server. For issues regarding download links, please send us an email <a ${_0x1ef('download',a)}>here</a>.`);
 }
 const _0x2dd = () => _0x219.find(a=>'#app/'+a.id===location.hash);
@@ -316,7 +329,7 @@ ${media.length?'<section class="detail-section-card" id="gallery"></section>':''
 <section class="detail-section-card"><h2 class="detail-section-title">Description</h2>
 <p class="detail-description-text">${_0x1a2(a.description)}</p>
 <div class="project-meta">${a.publisher?`<strong>${_0x1a2(a.publisher)}</strong> · `:''}${_0x1a2(a.category)}</div>
-${_0x1fd(a.project)?`<a class="link project" href="${_0x1a2(a.project)}" target="_blank" rel="noopener noreferrer">Project details ${_0x1a9('ExternalLink',16)}</a>`:''}
+${showRelatedLink(a,a.project)?`<a class="link project" href="${_0x1a2(a.project)}" target="_blank" rel="noopener noreferrer">Project details ${_0x1a9('ExternalLink',16)}</a>`:''}
 </section>
 <section class="detail-section-card"><h2 class="detail-section-title">Key Features</h2>
 <ul class="features-list">${a.features.map(f=>`<li><span class="feature-check">${_0x1a9('Check',15)}</span>${_0x1a2(f)}</li>`).join('')}</ul>
@@ -421,7 +434,9 @@ case 'reset':_0x243=_0x24a=_0x227='';_0x235=1;_0x2c1(location.hash==='#apps');br
 case 'play':_0x307();break;
 case 'expand':if(_0x1c5.open)_0x282();else {_0x300();_0x258=Number(d.index||0);_0x289(_0x2dd().name,'<div id="largeGallery"></div>','lightbox');_0x30e(_0x2dd())}break;
 case 'copy':{
-const txt=emailText(_0x1d3('order',_0x2dd()));
+const app=_0x2dd();
+if(app?.status!=='paid'||app.buttonDisabled===true)break;
+const txt=emailText(_0x1d3('order',app));
 try{await navigator.clipboard.writeText(txt);_0x27b('Email details copied')}catch{_0x289('Copy email','<textarea class="copytext" rows="12" readonly>'+_0x1a2(txt)+'</textarea>');_0x19b('textarea',_0x1c5).select()}
 break;
 }

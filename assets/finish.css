@@ -170,3 +170,8 @@
 .draft-actions .primary{background:#0067c0;color:white}
 .draft-body [role=status]{font-size:.9rem;color:var(--text-secondary)}
 .draft-body [role=status]:empty{display:none}
+
+#content .detail-cta-row .primary.detail-cta-btn:disabled{
+ opacity:1;background:var(--surface-subtle);border:1px solid var(--border-strong);
+ color:var(--text-secondary);cursor:not-allowed;box-shadow:none;-webkit-text-fill-color:currentColor
+}

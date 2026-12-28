@@ -530,6 +530,10 @@ pop(orig?'Edit app':'Add app',`<form id="editor" class="adminform">
 <datalist id="categories">${choices.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
 </div>
 <fieldset><legend>Availability</legend><div class="radio">${[['paid','Paid'],['free','Free'],['foss','Free Open Source'],['soon','Coming soon']].map(([k,text])=>`<label><input type="radio" name="offer" value="${k}" ${status===k?'checked':''}><span>${text}</span></label>`).join('')}</div></fieldset>
+<label class="action-toggle">
+  <span><span id="actionLabel"></span><small id="actionHint"></small></span>
+  <input type="checkbox" role="switch" name="buttonDisabled" aria-labelledby="actionLabel" aria-describedby="actionHint" ${orig?.buttonDisabled===true?'checked':''}>
+</label>
 <div id="paid">
 <fieldset><legend>Pricing</legend><div class="radio price-modes">
 <label><input type="radio" name="priceMode" value="manual" checked><span>Manual</span></label>
@@ -543,7 +547,7 @@ pop(orig?'Edit app':'Add app',`<form id="editor" class="adminform">
 <div class="rate-info"><small class="rate-status" role="status" hidden></small><button type="button" class="rate-refresh" hidden>Refresh rate</button></div>
 <small class="price-hint"></small>
 </div>
-<label id="free">Download link<input name="download" type="url" placeholder="https://" value="${esc(download)}" required></label>
+<label id="free">Download link <small id="linkOptional" hidden>Optional while disabled</small><input name="download" type="url" placeholder="https://" value="${esc(download)}" required></label>
 <div id="foss">
 <label>Developer or project<input name="publisher" required value="${esc(orig?.publisher)}"></label>
 <label>Developer support URL<input name="support" required type="url" placeholder="https://" value="${esc(orig?.support)}"></label>
@@ -595,11 +599,24 @@ movieBox.scrollIntoView({block:'nearest'});
 f.movie.oninput=clearPlayer;if(f.keepClip)f.keepClip.onchange=clearPlayer;
 clearPlayer();
 const pricing=priceEditor(form);
+function syncButton(){
+  const offer=f.offer.value,paid=offer==='paid',paused=f.buttonDisabled.checked;
+  q('.action-toggle',form).hidden=offer==='soon';
+  f.buttonDisabled.disabled=offer==='soon';
+  q('#actionLabel',form).textContent=paid?'Disable Buy Now button':'Disable Download button';
+  q('#actionHint',form).textContent=paid
+    ?'Keep the app and price visible while pausing email orders.'
+    :'Keep the app visible while pausing downloads. You can keep the link for later.';
+  f.download.required=!paused;
+  q('#linkOptional',form).hidden=!paused;
+}
+f.buttonDisabled.onchange=syncButton;
 const sync=()=>{
 for(const mode of ['paid','free','foss']){
 const area=q('#'+mode,form);area.hidden=f.offer.value!==mode && !(mode==='free' && f.offer.value==='foss');
 area.querySelectorAll('input').forEach(input=>input.disabled=area.hidden);
 }
+syncButton();
 pricing.syncMode();
 };
 function renderShots(){
@@ -644,12 +661,17 @@ const entry={id:orig?.id||'app-'+_0x1cc(),name:val('appName'),category:val('cate
 if(!entry.name||!entry.category||!entry.description||!entry.features.length){err.textContent='Enter the app name, category, description and features.';return}
 const disclaimer=val('disclaimer');
 if(disclaimer)entry.disclaimer=disclaimer;
+if(entry.status!=='soon' && f.buttonDisabled.checked)entry.buttonDisabled=true;
 if(entry.status==='foss'){
 entry.publisher=val('publisher');entry.support=clean(val('support'));entry.project=clean(val('project'));
 if(!entry.publisher||!entry.support||(val('project')&&!entry.project)){err.textContent='Enter a developer name and valid HTTPS links.';return}
 }
 if(entry.status==='free'||entry.status==='foss'){
-entry.download=clean(val('download'));if(!entry.download){err.textContent='Enter an HTTPS download URL.';return}
+const link=val('download');
+if(link||!entry.buttonDisabled){
+  entry.download=clean(link);
+  if(!entry.download){err.textContent='Enter an HTTPS download URL.';return}
+}
 }
 if(entry.status==='paid'){
   if(!pricing.calculate()){

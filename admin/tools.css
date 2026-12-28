@@ -299,3 +299,28 @@ dialog.order-window[open]{display:flex;flex-direction:column;width:min(94vw,680p
  #paid .price-modes span{font-size:.7rem}
  #paid .columns{grid-template-columns:1fr}
 }
+
+/* Per-app purchasing and downloads */
+#editor .action-toggle{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:13px 15px;border-radius:12px;border:1px solid var(--border-strong);
+ background:var(--surface-subtle);cursor:pointer
+}
+#editor .action-toggle small{display:block;margin:4px 0 0;line-height:1.4;color:var(--text-secondary)}
+#editor .action-toggle input{
+ appearance:none;-webkit-appearance:none;flex:none;cursor:pointer;
+ width:46px;height:26px;margin:0;padding:3px;border:0;
+ border-radius:20px;background:var(--text-muted)
+}
+#editor .action-toggle input::before{
+ content:"";display:block;width:20px;height:20px;border-radius:50%;
+ background:#fff;box-shadow:0 1px 3px #0003
+}
+#editor .action-toggle input:checked{background:#0067c0}
+#editor .action-toggle input:checked::before{transform:translateX(20px)}
+#editor .action-toggle input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#editor .action-toggle:has(input:checked){border-color:var(--accent-ring);background:var(--accent-soft)}
+@media(forced-colors:active){
+ #editor .action-toggle input{appearance:auto}
+ #editor .action-toggle input::before{display:none}
+}
