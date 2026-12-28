@@ -2,8 +2,36 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
+      "id": "app-a4cf3a41cde384c46d",
+      "name": "MXC Premium Link Generator Pro",
+      "category": "Utilities",
+      "status": "paid",
+      "description": "MEDIA-XOURCE PREMIUM LINK GENERATOR PRO is a sleek, access-protected PHP web application designed to streamline direct file downloads from popular cloud storage and file-hosting platforms. Built with a full-width dark glassmorphic interface, it lets you convert single URLs or queued batch lists into direct download links without clutter, confusing menus, or a database backend.   Whether you are grabbing one file or working through a queue, the built-in sequential processor tracks every link live with clear status badges, progress indicators, one-click copy tools, and a server-side download proxy—paired with a searchable directory of 113 listed services organized across 10 quota tiers (service availability and link status may vary by upstream host).",
+      "features": [
+        "Single & Batch Link Processing: Switch between Single Link mode (Enter to submit) and Batch Process mode (Ctrl + Enter / Cmd + Enter to submit) with a live queued URL counter.",
+        "113 Listed Supported Services Across 10 Quota Tiers: Organized from Unlimited down to 100 MB, including popular platforms like GoogleDrive, Mediafire, Dropbox, MEGA, 1Fichier, Rapidgator, Turbobit, PixelDrain, GoFile.io, Krakenfiles.com, Terabox, SoundCloud, and YouTube.",
+        "Searchable Services Directory: Sticky sidebar featuring live keyword search, dynamic host counts, and quick quota-tier filter pills (All, Unlimited, 20–6 GB, 3–1 GB, ≤ 500 MB).",
+        "Sequential Queue with Live Tracking: Processes links one by one with per-item status badges (Processing, Ready, Failed), a batch progress bar, a completion counter, and a Stop button to halt remaining items.",
+        "Smart Clipboard & Quick Actions: Built-in Paste and Clear input buttons, one-click Copy Link per item (with non-HTTPS fallback), Copy All for bulk-copying ready links, and toast notifications.",
+        "Built-In Direct Download Proxy: Save generated files directly through the integrated Download Now action without navigating through extra pages.",
+        "Unsupported-Host & Error Detection: Automatically flags unsupported domains and surfaces clear status messages when a link is invalid, dead, or temporarily unavailable.",
+        "Access-Key Protection & Session Lock: Private login screen featuring a show/hide access key toggle, automatic local session directory handling, and a one-click Lock button in the header to end the session.",
+        "Responsive Full-Width Modern UI: Fluid desktop, tablet, and mobile layout with a sticky top bar, live engine indicator, smooth animations, and custom scrollbars.",
+        "Lightweight Single-File Deployment: Runs from a single self-contained index.php file with no database setup required (typically requires PHP with cURL and DOM extensions enabled)."
+      ],
+      "icon": "assets/icons/2bb4255f8585c15a05.png",
+      "screenshots": [
+        "assets/screenshots/6551d838ea9b6ae170.webp",
+        "assets/screenshots/e0a24117a63f27d553.webp"
+      ],
+      "video": "",
+      "disclaimer": "The app is experiencing downtime with many storage providers and may not work as expected all the time. Buy at you own risk. The app was last updated in 2025.",
+      "php": 1000,
+      "usd": 10
+    },
+    {
       "id": "app-d800668aea44f288b9",
-      "name": "PAYMENT SYSTEM PRO",
+      "name": "MXC Payment System Pro",
       "category": "Business",
       "status": "paid",
       "description": "Developed by Media-xourceStreamlined bill payment, e-loading, and receipt management built for fast-moving payment centers and small businesses.Software DescriptionPAYMENT SYSTEM PRO is a modern, web-based transaction management application designed for bills payment outlets, e-loading stations, and front-desk service counters. It brings utility and merchant bill payments, prepaid load sales, receipt generation, and core administration into one clean, full-width workspace so tellers can record transactions quickly and keep organized logs without cluttered spreadsheets.   Built with a responsive light-and-dark interface, monospaced numeric formatting for clear financial reading, and a lightweight PHP and JSON storage layer, PAYMENT SYSTEM PRO adapts smoothly across desktop, tablet, and mobile screens while offering straightforward branding, credential, and license management from a dedicated Admin panel.",
@@ -164,7 +192,7 @@ window.MX_CATALOG = {
     {
       "id": "app-fafa955b0c0f7c954c",
       "name": "MXC Magnus Guitarix",
-      "category": "Productivity",
+      "category": "Music & audio",
       "status": "paid",
       "description": "Developed by Media-xource, Magnus Guitarix is a portable, single-instance 64-bit Windows guitar practice and recording studio organized around a self-contained AppData folder and bundled LibVLC x64 playback engine. Track songs and progress across six guitar skills—Rhythm, Bass, Solo, Basic Chords / Strumming, Plucking, and Fingerstyle—alongside lessons, playlists, loopable backing-track Play Spots, favorites, and a built-in WASAPI metronome. Queue practice tracks through the Backing Track Finder & Bulk Import tool, with support for resumable HTTPS direct downloads, smart local folder matching, 31 audio and video formats, and animated playback artwork for audio files. Capture and organize covers in the My Covers and Studio Recordings library with 10 camera framing ratios, five live filters, Beautify and tone sliders, GPU encoder options, resilient JSON backups, and USB-friendly folder memory that moves cleanly between PCs.",
       "features": [
