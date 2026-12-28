@@ -2,6 +2,55 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
+      "id": "app-92293e5b66fef549fd",
+      "name": "Apps and Folder Inspector",
+      "category": "Productivity",
+      "status": "paid",
+      "description": "Developed by Media-xource, Apps and Folder Inspector (v0.8.1) is a 64-bit Windows desktop utility built on .NET 10 for Windows 10 and later that brings app inventory, folder ownership inspection, and system cleanup into one focused workspace. It scans installed software registry-first without crawling entire drives, handles standard, quiet, and batch vendor uninstalls, and surfaces candidate residual folders or stale registrations for manual review before recycling. Built-in analysis tools match folders to their likely applications, keep shared or unknown data clearly labeled, and support targeted cleanup across old temp files, Windows diagnostic and event log channels, 15 history categories, and Chrome, Edge, or Brave profiles. Rounded out by an Install Monitor, Startup Manager, read-only Browser Extensions viewer, Hunter Mode process matcher, Registry Backups, and single-file File Erase, it gives Windows users transparent control over what sits on their PC.",
+      "features": [
+        "Registry-First App Inventory & Targeted Discovery",
+        "Fast, bounded scanning: Reads HKLM and HKCU uninstall entries across both 64-bit and 32-bit registry views first, then checks App Paths, running process paths, Steam and Epic manifests, saved-folder candidates, and current-user Microsoft Store apps (with a 12-second timeout) without walking entire drives.",
+        "Custom installation folders: Manage up to 24 saved library or program folders (breadth-first scan capped at 3 levels, 500 directories per root, 16 executables per directory, and 1,200 total candidates), automatically skipping drive roots, Windows/protected directories, reparse points, and common cache or dev folders.",
+        "Uninstall Workflows & Residual Review",
+        "Batch & quiet uninstall: Run vendor uninstallers sequentially for multiple selected apps (halting the queue on reboot codes 1641 or 3010 with a summary report), or trigger vendor-provided quiet uninstall commands with automatic leftover scanning when finished.",
+        "Residuals inspector: Checks the install location, LocalAppData, AppData, ProgramData, Documents, and matching registry registrations for exact product-name candidates, displaying logical sizes and evidence notes for manual review rather than assuming every match is leftover data.",
+        "Reviewed cleanup & stale registrations: Sends reviewed non-protected candidate folders to the Recycle Bin, exports .reg backups of registry entries, and removes verified stale non-MSI registrations only when their installation folder is missing.",
+        "Folder Ownership & Safe Folder Deletion",
+        "Evidence-based matching: Connects folders to apps using exact product aliases, version/year normalization, publisher prefixes, DisplayIcon paths, registry key aliases, and data references—keeping app identity separate from installation status and listing multiple apps for shared folders.",
+        "User-confirmed associations: Right-click any folder to manually assign or remove a saved app association with autocomplete from installed apps, persisted locally without overriding protected-folder rules.",
+        "Clear, review-first deletion: Keeps the folder name column frozen beside app, status, and readable sizes (bytes/KiB/MiB), with tooltips showing ownership evidence. Multi-select deletion checks and measures every folder first, blocks protected paths, links, install intersections, running executable folders, folders with EXEs, and incomplete scans, defaults to the Recycle Bin, and requires typing DELETE for permanent removal.",
+        "System Cleanup, Event Logs & Direct Browser Cleaner",
+        "System & diagnostic cleanup: Scans old temporary files (7 days or older), closed-browser caches (Chrome, Edge, Brave), Windows thumbnail caches (thumbcache_*.db), and dedicated Windows diagnostic and event log categories, checking file locks without stopping services or altering permissions.",
+        "Native Windows Event Log handling: Resolves live .evtx channels through Windows Event Log APIs (wevtapi.dll) to clear verified channels cleanly (with optional .evtx backup support), while allowing recognized archived Archive- event files to be removed as regular files.",
+        "15 privacy & history cleaners: Clears Recent documents, Run dialog, File search, Paint and WordPad recent files, Regedit last key, Open/Save and Last visited dialogs, Word/Excel/Access/PowerPoint recent lists (Office 12.0–16.0), Clipboard, legacy network search, and legacy Start menu usage entries—plus one-click shortcuts to Chrome, Edge, or Brave cleanup settings.",
+        "Direct Browser Cleaner: Cleans standard local Chrome, Edge, and Brave profiles when closed across browsing/download history, cookies, autofill form entries (via SQLite, leaving passwords and payment cards untouched), session/tab files, and caches, returning a per-profile report.",
+        "Empty Recycle Bin: Permanently empties the Recycle Bin across all drives after confirmation.",
+        "Install Monitor, Startup & Browser Tools",
+        "Install Monitor: Captures before-and-after snapshots of a selected folder and registered apps while tracking live filesystem events (with buffer-overflow warnings), diffs added/modified/missing items and registration changes, and saves JSON traces to a local Trace library.",
+        "Startup Manager: Lists HKCU/HKLM Run and RunOnce entries (64-bit and 32-bit views) alongside current-user and common Startup folders, allowing registry startup entries to be disabled after an automatic .reg backup (Startup folder items are read-only).",
+        "Browser Extensions: Performs a read-only scan of Chrome, Edge, and Brave profiles with localized extension names, IDs, versions, and one-click folder access.",
+        "Hunter Mode: Lists running processes with PID, window title, path, and product name, matches the selected executable back to installed-app inventory without terminating processes, and opens its folder location.",
+        "Registry Backups & Single-File Erase",
+        "Registry Backups: Exports exact HKCU or HKLM subkeys (64-bit or 32-bit view) to local .reg files and lets you refresh, browse, or restore trusted backups.",
+        "File Erase: Permanently deletes a single non-system, non-linked file with an optional single-pass zero-overwrite toggle and clear notice that SSDs, hard links, snapshots, and backups may retain copies.",
+        "Built for Windows",
+        "Transparent x64 desktop design: Built on .NET 10 (net10.0-windows) with Windows Forms for 64-bit Windows 10 and later, using confirmation prompts, audit logging, and clear review statuses across cleanup and removal workflows."
+      ],
+      "icon": "assets/icons/22d5d3df292f15fa4a.png",
+      "screenshots": [
+        "assets/screenshots/3f597530d28f3dad53.webp",
+        "assets/screenshots/17c9a0efe717c7ef05.webp",
+        "assets/screenshots/a0f576f88a63bbe9e1.webp",
+        "assets/screenshots/ab894eca8a67698dd4.webp",
+        "assets/screenshots/095947daaed5f6a204.webp",
+        "assets/screenshots/cef2e466c80790006b.webp",
+        "assets/screenshots/f6a8176adfb2c5a39e.webp"
+      ],
+      "video": "",
+      "php": 2500,
+      "usd": 30
+    },
+    {
       "id": "app-605bd67f647c9872af",
       "name": "Multi Pro Workspace",
       "category": "Productivity",
@@ -91,8 +140,8 @@ window.MX_CATALOG = {
         "assets/screenshots/f8a5f113be08b9737e.webp"
       ],
       "video": "",
-      "php": 1500,
-      "usd": 25
+      "php": 2500,
+      "usd": 30
     },
     {
       "id": "7-zip",
