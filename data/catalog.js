@@ -580,6 +580,7 @@ window.MX_CATALOG = {
       ],
       "video": "",
       "disclaimer": "The app is experiencing downtime with many storage providers and may not work as expected all the time. Buy at you own risk. The app was last updated in 2025.",
+      "buttonDisabled": true,
       "php": 1000,
       "usd": 10
     },
@@ -611,6 +612,7 @@ window.MX_CATALOG = {
       ],
       "video": "",
       "disclaimer": "This app has not been updated since 2025.",
+      "buttonDisabled": true,
       "php": 2500,
       "usd": 30
     },
@@ -762,24 +764,6 @@ window.MX_CATALOG = {
       "project": "https://www.audacityteam.org/",
       "screenshots": [],
       "video": ""
-    },
-    {
-      "id": "clip",
-      "name": "ClipMotion",
-      "category": "Photo & video",
-      "icon": "assets/icons/clip.svg",
-      "description": "Turn recordings into short clips. Trim your footage, add a title and export a video ready to share.",
-      "features": [
-        "Trim and join clips",
-        "Add titles and fades",
-        "Export landscape and portrait video"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "paid",
-      "php": 399,
-      "usd": 7.99
     },
     {
       "id": "vlc-media-player",
