@@ -2,34 +2,6 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
-      "id": "app-a4cf3a41cde384c46d",
-      "name": "MXC Premium Link Generator Pro",
-      "category": "Utilities",
-      "status": "paid",
-      "description": "MEDIA-XOURCE PREMIUM LINK GENERATOR PRO is a sleek, access-protected PHP web application designed to streamline direct file downloads from popular cloud storage and file-hosting platforms. Built with a full-width dark glassmorphic interface, it lets you convert single URLs or queued batch lists into direct download links without clutter, confusing menus, or a database backend.   Whether you are grabbing one file or working through a queue, the built-in sequential processor tracks every link live with clear status badges, progress indicators, one-click copy tools, and a server-side download proxy—paired with a searchable directory of 113 listed services organized across 10 quota tiers (service availability and link status may vary by upstream host).",
-      "features": [
-        "Single & Batch Link Processing: Switch between Single Link mode (Enter to submit) and Batch Process mode (Ctrl + Enter / Cmd + Enter to submit) with a live queued URL counter.",
-        "113 Listed Supported Services Across 10 Quota Tiers: Organized from Unlimited down to 100 MB, including popular platforms like GoogleDrive, Mediafire, Dropbox, MEGA, 1Fichier, Rapidgator, Turbobit, PixelDrain, GoFile.io, Krakenfiles.com, Terabox, SoundCloud, and YouTube.",
-        "Searchable Services Directory: Sticky sidebar featuring live keyword search, dynamic host counts, and quick quota-tier filter pills (All, Unlimited, 20–6 GB, 3–1 GB, ≤ 500 MB).",
-        "Sequential Queue with Live Tracking: Processes links one by one with per-item status badges (Processing, Ready, Failed), a batch progress bar, a completion counter, and a Stop button to halt remaining items.",
-        "Smart Clipboard & Quick Actions: Built-in Paste and Clear input buttons, one-click Copy Link per item (with non-HTTPS fallback), Copy All for bulk-copying ready links, and toast notifications.",
-        "Built-In Direct Download Proxy: Save generated files directly through the integrated Download Now action without navigating through extra pages.",
-        "Unsupported-Host & Error Detection: Automatically flags unsupported domains and surfaces clear status messages when a link is invalid, dead, or temporarily unavailable.",
-        "Access-Key Protection & Session Lock: Private login screen featuring a show/hide access key toggle, automatic local session directory handling, and a one-click Lock button in the header to end the session.",
-        "Responsive Full-Width Modern UI: Fluid desktop, tablet, and mobile layout with a sticky top bar, live engine indicator, smooth animations, and custom scrollbars.",
-        "Lightweight Single-File Deployment: Runs from a single self-contained index.php file with no database setup required (typically requires PHP with cURL and DOM extensions enabled)."
-      ],
-      "icon": "assets/icons/2bb4255f8585c15a05.png",
-      "screenshots": [
-        "assets/screenshots/6551d838ea9b6ae170.webp",
-        "assets/screenshots/e0a24117a63f27d553.webp"
-      ],
-      "video": "",
-      "disclaimer": "The app is experiencing downtime with many storage providers and may not work as expected all the time. Buy at you own risk. The app was last updated in 2025.",
-      "php": 1000,
-      "usd": 10
-    },
-    {
       "id": "app-d800668aea44f288b9",
       "name": "MXC Payment System Pro",
       "category": "Business",
@@ -582,6 +554,65 @@ window.MX_CATALOG = {
       "video": "",
       "php": 3500,
       "usd": 50
+    },
+    {
+      "id": "app-a4cf3a41cde384c46d",
+      "name": "MXC Premium Link Generator Pro",
+      "category": "Utilities",
+      "status": "paid",
+      "description": "MEDIA-XOURCE PREMIUM LINK GENERATOR PRO is a sleek, access-protected PHP web application designed to streamline direct file downloads from popular cloud storage and file-hosting platforms. Built with a full-width dark glassmorphic interface, it lets you convert single URLs or queued batch lists into direct download links without clutter, confusing menus, or a database backend.   Whether you are grabbing one file or working through a queue, the built-in sequential processor tracks every link live with clear status badges, progress indicators, one-click copy tools, and a server-side download proxy—paired with a searchable directory of 113 listed services organized across 10 quota tiers (service availability and link status may vary by upstream host).",
+      "features": [
+        "Single & Batch Link Processing: Switch between Single Link mode (Enter to submit) and Batch Process mode (Ctrl + Enter / Cmd + Enter to submit) with a live queued URL counter.",
+        "113 Listed Supported Services Across 10 Quota Tiers: Organized from Unlimited down to 100 MB, including popular platforms like GoogleDrive, Mediafire, Dropbox, MEGA, 1Fichier, Rapidgator, Turbobit, PixelDrain, GoFile.io, Krakenfiles.com, Terabox, SoundCloud, and YouTube.",
+        "Searchable Services Directory: Sticky sidebar featuring live keyword search, dynamic host counts, and quick quota-tier filter pills (All, Unlimited, 20–6 GB, 3–1 GB, ≤ 500 MB).",
+        "Sequential Queue with Live Tracking: Processes links one by one with per-item status badges (Processing, Ready, Failed), a batch progress bar, a completion counter, and a Stop button to halt remaining items.",
+        "Smart Clipboard & Quick Actions: Built-in Paste and Clear input buttons, one-click Copy Link per item (with non-HTTPS fallback), Copy All for bulk-copying ready links, and toast notifications.",
+        "Built-In Direct Download Proxy: Save generated files directly through the integrated Download Now action without navigating through extra pages.",
+        "Unsupported-Host & Error Detection: Automatically flags unsupported domains and surfaces clear status messages when a link is invalid, dead, or temporarily unavailable.",
+        "Access-Key Protection & Session Lock: Private login screen featuring a show/hide access key toggle, automatic local session directory handling, and a one-click Lock button in the header to end the session.",
+        "Responsive Full-Width Modern UI: Fluid desktop, tablet, and mobile layout with a sticky top bar, live engine indicator, smooth animations, and custom scrollbars.",
+        "Lightweight Single-File Deployment: Runs from a single self-contained index.php file with no database setup required (typically requires PHP with cURL and DOM extensions enabled)."
+      ],
+      "icon": "assets/icons/2bb4255f8585c15a05.png",
+      "screenshots": [
+        "assets/screenshots/6551d838ea9b6ae170.webp",
+        "assets/screenshots/e0a24117a63f27d553.webp"
+      ],
+      "video": "",
+      "disclaimer": "The app is experiencing downtime with many storage providers and may not work as expected all the time. Buy at you own risk. The app was last updated in 2025.",
+      "php": 1000,
+      "usd": 10
+    },
+    {
+      "id": "app-b5b3e5053d282d6a56",
+      "name": "MXC Views Booster System",
+      "category": "Utilities",
+      "status": "paid",
+      "description": "Take control of your video promotion workflow with MXC-VIEWS BOOSTER SYSTEM—a modern, multi-stream YouTube watch-time studio designed for speed, clarity, and effortless deployment. Simply paste a public YouTube link, verify it through the live thumbnail and video ID preview, pick a run duration (5 minutes, 10 minutes, 30 minutes, or Full Video via YouTube Data API v3), and spin up 100 simultaneous playback windows in either standard audio or silent (muted) mode.   Every completed dispatch is automatically recorded to local JSON storage with its URL, timestamp, duration mode, and total watch time calculated in both minutes and hours—no MySQL database required. Paired with the upgraded obsidian glassmorphic interface featuring a floating navigation dock, synced quick-select duration pills, live active-stream telemetry, and one-click Force Stop controls, MXC-VIEWS BOOSTER SYSTEM gives creators and digital marketers a self-contained, responsive web tool ready to run on standard PHP hosting.",
+      "features": [
+        "100 Concurrent Video Players: Plays any public YouTube video across 100 simultaneous embedded frames to scale session watch time from a single browser window.",
+        "Flexible Duration Options: Supports 5-minute, 10-minute, 30-minute, and Full Video runs, backed by quick-select preset pills synced to the duration dropdown.",
+        "YouTube Data API v3 Integration: Automatically fetches full video durations (hours and minutes) from the YouTube API when \"Full video\" is selected, falling back to 5 minutes if an API request fails or no key is set.",
+        "Standard & Silent Playback Modes: Launch sessions with regular audio (Generate) or muted background playback (Silent Generate) directly from the main console.",
+        "One-Click Force Stop: Immediately halts and clears active playback sessions without leaving the dashboard.",
+        "Smart URL Parsing & Live Preview: Extracts video IDs from both standard watch?v= query links and path-based URLs while displaying a live thumbnail preview and detected ID before submission.",
+        "Automated Watch-Time Tracking: Calculates session watch time across all 100 players and totals lifetime watch minutes and hours automatically.",
+        "Zero-Database JSON Persistence: Auto-creates the info/ directory and info/1.json history file on first load, eliminating database setup and configuration overhead.",
+        "History Log & Management: Displays processed sessions in reverse-chronological order with clickable YouTube links, date/time stamps, duration badges, and individual delete actions.",
+        "Modern Glassmorphic Studio UI: Features an ambient obsidian dark theme, a floating segmented navigation dock (Generator, History, About) with a history count badge, and bento-style KPI summary cards.",
+        "Live Stream Monitor Matrix: Dedicated broadcast-style grid tracking active player counts (X / 100 Active), live status indicators, shimmer loading tiles, and a standby empty state.",
+        "Responsive & Accessible Layout: Adapts across desktop, tablet, and mobile screens with custom scrollbars, styled modal dialogs, and reduced-motion preference support."
+      ],
+      "icon": "assets/icons/774cc838adf958e765.png",
+      "screenshots": [
+        "assets/screenshots/c58919608087c4e0aa.webp",
+        "assets/screenshots/f7667a7100addfbaf2.webp",
+        "assets/screenshots/8435534293fe0b23b7.webp"
+      ],
+      "video": "",
+      "disclaimer": "This app has not been updated since 2025.",
+      "php": 2500,
+      "usd": 30
     },
     {
       "id": "7-zip",
