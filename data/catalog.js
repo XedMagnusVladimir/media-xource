@@ -2,6 +2,47 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
+      "id": "app-0550f8ed6debab4fdc",
+      "name": "MXC Inventory Suite Pro",
+      "category": "Business",
+      "status": "paid",
+      "description": "Short DescriptionA modern, streamlined business inventory tracker built for fast stock control, SKU lookups, supplier organization, and instant PDF reporting—all inside a clean light/dark workspace developed by Media-xource.   \n\nFull DescriptionMXC Inventory Suite Pro gives businesses a crisp, distraction-free command center for managing products, tracking stock levels, and staying ahead of low-stock shortages. Designed with a responsive dashboard interface and smooth Light and Dark themes, it removes the clutter of bloated spreadsheets so teams can view catalog health, search items by name or SKU, and export inventory snapshots in seconds.   Start right away with the Lite Edition for essential product tracking and CSV exports, or activate a 1-year Pro license to unlock secure admin login protection, lockout recovery, USB barcode scanning, supplier mapping, reason-tracked stock adjustments, automated activity history logging, PDF reports, and custom workspace branding. Built-in sample data makes testing effortless on first launch, while all product, supplier, category, and history records stay stored locally in your browser alongside an obfuscated configuration file (rg.json) on the server.",
+      "features": [
+        "• Executive Dashboard Overview: Live KPI cards for Total Products, Total Stock Quantity, Products Out of Stock, and Low Stock Items, paired with a three-segment inventory health bar (Healthy, Low Stock, Out of Stock).",
+        "• Low Stock Alerts Panel: Surfaces items at or below the alert threshold (default: 10 units), sorted lowest quantity first with status badges and a healthy-stock state when empty.",
+        "• Product Catalog Management: Add, edit, and delete products with Name, Product Type, optional Supplier, SKU, Quantity, and automatic Date Added timestamps, backed by delete confirmation modals.",
+        "• Instant Product Search: Real-time filtering by product name or SKU with live matching item counts.",
+        "• CSV Catalog Export: Download the full product list (Name, Type, SKU, Quantity, Supplier, and Date Added) as inventory_export.csv.",
+        "• Ready-to-Explore First Launch: Seeds starter product types, suppliers, and sample products automatically when no local inventory exists yet.",
+        "• Custom Product Types (Pro): Add and delete product categories directly from the dashboard, automatically updating linked supplier assignments when a type is removed.",
+        "• Reason-Tracked Stock Adjustments (Pro): Inline minus/plus steppers for stock-in and stock-out changes with mandatory reasons (such as shipment, sale, or correction) while blocking negative stock counts.",
+        "• Supplier Directory & Mapping (Pro): Add, edit, and delete vendors, map multiple supported product types via checkboxes, and safely unlink deleted suppliers from existing products.",
+        "• Barcode & SKU Scanner Lookup (Pro): Top-header scanner input (Enter to search) that matches SKUs case-insensitively and opens the matching product editor right away.",
+        "• Activity History & Audit Log (Pro): Records up to 500 recent events—covering product, supplier, and type edits plus stock movements—with timestamps and color-coded type badges.",
+        "• PDF Inventory Value Report (Pro): One-click dated PDF table (Product, SKU, Quantity, and Supplier) generated with jsPDF and AutoTable.",
+        "• PDF Stock Movement Report (Pro): One-click dated PDF log showing chronological stock-in and stock-out changes with timestamps and details.",
+        "• Workspace Customization & Themes (Pro): Editable app name (up to 20 characters in the current Settings input), custom PNG/ICO logo upload support (up to 128x128 px), Light and Dark mode switching, and live header preview before saving.",
+        "• Admin Authentication Portal (Pro): First-time admin setup, server-side PHP password hashing and verification, session-gated login, logout, and in-app credential updates.",
+        "• Brute-Force Lockout & Recovery (Pro): Locks login after 5 failed attempts and supports unlocking with a Master Key stored in rg.json.",
+        "• Online License Management: Activates 1-year Pro licenses through Firebase Firestore, displays activation and expiration dates, and checks expiration automatically on page load.",
+        "• Modern Responsive Interface: Built with Tailwind CSS and Alpine.js featuring a collapsible mobile sidebar drawer, frosted sticky header with breadcrumbs, initial-letter row avatars, monospaced SKU pills, animated modals, and toast notifications.",
+        "• Local Storage & Server Config: Stores product, supplier, type, and history records in browser localStorage alongside an obfuscated server-side rg.json config file, developed by Media-xource."
+      ],
+      "icon": "assets/icons/772aa905a0195607bd.png",
+      "screenshots": [
+        "assets/screenshots/87995a6db9d45351f4.webp",
+        "assets/screenshots/44bd90c25c3b1654e3.webp",
+        "assets/screenshots/5281654f91c2093d97.webp",
+        "assets/screenshots/49241b996fe3a208eb.webp",
+        "assets/screenshots/c5d04ad90bb6a8e10e.webp",
+        "assets/screenshots/cc26a8902688b316e3.webp",
+        "assets/screenshots/8359efe28bf4415f8a.webp"
+      ],
+      "video": "",
+      "php": 5000,
+      "usd": 80
+    },
+    {
       "id": "app-c7d08e7e1029856f67",
       "name": "MXC Interner Service Provider CMS Pro",
       "category": "Business",
