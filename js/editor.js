@@ -55,21 +55,36 @@ for(const k of _0x1e8.keys())if(!used.has(k)||!_0x23c(k))_0x1e8.delete(k);
 for(const [k,url] of _0x1ef)if(!used.has(k)){URL.revokeObjectURL(url);_0x1ef.delete(k)}
 }
 const _0x24a=new Set();
-let _0x251='',_0x258=null;
-const _0x25f=n=>n+' app'+(n===1?'':'s');
-function _0x266(found,visible,scope){
+let _0x251='',_0x258=null,_0x25f=false;
+const _0x266=n=>n+' app'+(n===1?'':'s');
+function _0x26d(found,visible,scope){
 if(scope!==_0x251){_0x24a.clear();_0x251=scope}
+if(!found.length)_0x25f=false;
 const out=q('#results');
 let bar=q('#selection');
 if(!bar){
 bar=document.createElement('div');bar.id='selection';out.before(bar);
 }
-bar.hidden=!found.length&&!_0x258;
-bar.innerHTML=`${_0x258?`<div class="undoline"><span>${_0x25f(_0x258.count)} removed from draft</span>
+let toggle=q('#selectMode');
+if(!toggle){
+toggle=document.createElement('button');toggle.id='selectMode';toggle.type='button';
+q('.title').append(toggle);
+}
+const showMode=()=>{
+bar.hidden=!_0x25f&&!_0x258;
+toggle.hidden=!found.length;
+toggle.innerHTML=_0x25f?g('X',16)+'<span>Done</span>':g('ListChecks',17)+'<span>Select</span>';
+toggle.title=_0x25f?'Finish selection':'Select apps';
+toggle.setAttribute('aria-label',toggle.title);
+toggle.setAttribute('aria-pressed',String(_0x25f));
+q('.bulktools',bar).hidden=!_0x25f||!found.length;
+out.classList.toggle('selecting',_0x25f);
+};
+bar.innerHTML=`${_0x258?`<div class="undoline"><span>${_0x266(_0x258.count)} removed from draft</span>
 <button type="button" data-admincmd="undo">${g('RotateCcw',16)} Undo</button></div>`:''}
 <div class="bulktools" ${found.length?'':'hidden'}>
 <label><input id="pickPage" type="checkbox">This page</label>
-<button type="button" class="all-matches">Select all ${found.length}${found.length===_0x1b0.length?'':' matches'}</button>
+<button type="button" class="all-matches">Select all ${found.length}${found.length===_0x1b0.length?'':found.length===1?' match':' matches'}</button>
 <span class="pickcount" role="status"></span>
 <button type="button" class="clear-picks">Clear</button>
 <button type="button" class="delete-picks">${g('Trash2',16)} Delete selected</button>
@@ -99,14 +114,15 @@ q('.pickcount',bar).textContent=_0x24a.size+' selected';
 page.onchange=()=>{for(const a of visible)if(page.checked)_0x24a.add(a.id);else _0x24a.delete(a.id);sync()};
 selectAll.onclick=()=>{for(const a of found)_0x24a.add(a.id);sync()};
 clear.onclick=()=>{_0x24a.clear();sync()};
-remove.onclick=_0x26d;
-sync();
+remove.onclick=_0x274;
+toggle.onclick=()=>{_0x25f=!_0x25f;_0x24a.clear();showMode();sync()};
+showMode();sync();
 }
-function _0x26d(){
+function _0x274(){
 const apps=_0x1b0.filter(a=>_0x24a.has(a.id));
 if(!apps.length)return;
 const all=apps.length===_0x1b0.length;
-pop('Delete '+(all?'all ':'')+_0x25f(apps.length)+'?',`<div class="editmain bulk-confirm">
+pop('Delete '+(all?'all ':'')+_0x266(apps.length)+'?',`<div class="editmain bulk-confirm">
 <p>${all?'This will leave the draft catalog empty. ':''}The public catalog stays unchanged until you save or push the draft.</p>
 <ul class="remove-list">${apps.map(a=>`<li><img alt="" src="${esc(asset(a.icon))}"><span>${esc(a.name)}</span></li>`).join('')}</ul>
 <small>You can undo this deletion before your next edit or reload.</small>
@@ -118,27 +134,156 @@ q('#reallyDelete',dialog).onclick=async e=>{
 e.currentTarget.disabled=true;
 _0x258={apps:_0x1b0,files:new Map(_0x1e8),count:apps.length};
 _0x1b0=_0x1b0.filter(a=>!_0x24a.has(a.id));
-await _0x274('Removed '+_0x25f(apps.length)+' from draft',false,true);
+await _0x27b('Removed '+_0x266(apps.length)+' from draft',false,true);
 q('#selection')?.scrollIntoView({block:'nearest'});
 };
 }
-const _0x27b={
-selection:_0x266,
+function _0x282(){
+const item=(cmd,icon,label)=>`<button type="button" data-admincmd="${cmd}">${g(icon,18)}<span>${label}</span></button>`;
+return `<button type="button" id="settingsButton" title="Store settings" aria-label="Store settings" aria-expanded="false" aria-controls="settingsMenu">${g('Settings',19)}</button>
+<div id="settingsMenu" role="group" aria-label="Store settings" hidden>
+<strong>Store settings</strong>
+${item('add','Plus','Add app')}${item('pages','BookOpen','Edit pages')}${item('email','Mail','Email settings')}
+<hr>${item('export','Save','Save changes')}${item('push','CloudUpload','Push to GitHub')}${item('code','FileArchive','Update site from ZIP')}
+<hr>${item('history','History','Editor activity')}${item('logout','LogOut','Sign out')}
+</div>`;
+}
+function _0x289(open,returnFocus=false){
+const trigger=q('#settingsButton'),menu=q('#settingsMenu');
+if(!trigger||!menu)return;
+menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+if(returnFocus)trigger.focus({preventScroll:true});
+}
+document.addEventListener('click',ev=>{
+if(!_0x20b)return;
+if(ev.target.closest('#settingsButton')){_0x289(q('#settingsMenu').hidden);return}
+if(!ev.target.closest('#settingsMenu')||ev.target.closest('[data-admincmd]'))_0x289(false,!!ev.target.closest('#settingsMenu'));
+});
+document.addEventListener('focusin',ev=>{
+if(_0x20b&&!ev.target.closest('#settingsMenu,#settingsButton'))_0x289(false);
+});
+document.addEventListener('keydown',ev=>{
+const menu=q('#settingsMenu');
+if(!menu)return;
+if(ev.key==='Escape'&&!menu.hidden){ev.preventDefault();_0x289(false,true);return}
+if(!ev.target.closest('#settingsButton,#settingsMenu')||!['Home','End','ArrowUp','ArrowDown'].includes(ev.key))return;
+ev.preventDefault();_0x289(true);
+const nodes=[...menu.querySelectorAll('button')],i=nodes.indexOf(document.activeElement);
+const pos=ev.key==='Home'?0:ev.key==='End'?nodes.length-1:ev.key==='ArrowUp'?(i<=0?nodes.length-1:i-1):(i+1)%nodes.length;
+nodes[pos].focus();
+});
+function _0x290(){
+const draft=!_0x1da(_0x1a9(),window.MX_SITE);
+return `<span class="editor-status ${draft?'has-draft':''}">${g('Pencil',15)}<b>Store editor</b><span>${_0x266(_0x1b0.length)}</span><span>${draft?'Draft':'Catalog'}</span></span>`;
+}
+function _0x297(){
+const links=window.MX_LINKS,defaults=links.settings(),draft=links.settings(_0x1a2.email);
+const types={order:['ShoppingBag','Buy now'],contact:['Mail','Contact us'],download:['Download','Download issues'],refund:['ReceiptText','Refund requests']};
+let active='order',field='body',caret=null;
+const address=()=>active==='order'?'sales':'support';
+const item=id=>`<button type="button" data-mailtab="${id}">${g(types[id][0],18)}${types[id][1]}</button>`;
+pop('Email settings',`<form class="adminform" id="mailForm" novalidate>
+<div class="mail-layout">
+<div class="mail-tabs" role="group" aria-label="Email templates">
+<strong>Sales</strong>${item('order')}
+<strong>Support</strong>${item('contact')}${item('download')}${item('refund')}
+</div>
+<section id="mailPanel"></section>
+</div>
+<div class="formtail"><p class="err" role="alert"></p><div class="bottomrow">
+<small>Use Push to GitHub to publish your draft.</small>
+<button type="button" class="secondary cancel" data-act="close">Cancel</button>
+<button type="submit" class="primary">Save draft</button>
+</div></div></form>`,'editing mail-window');
+const form=q('#mailForm'),panel=q('#mailPanel'),err=q('.err',form);
+const read=()=>{
+const f=form.elements;
+draft[address()]=f.inbox.value.trim();
+draft[active]={method:f.delivery.value,subject:f.subject.value,body:f.body.value};
+};
+function preview(){
+read();
+let app;
+if(['order','download'].includes(active)){
+const paid=active==='order';
+app=_0x1b0.find(a=>a.status===(paid?'paid':'free'))||{name:'Example app',description:'Example product description',status:paid?'paid':'free',php:500,usd:9.99,id:'example'};
+}
+const msg=window.MX.message(active,app,draft);
+q('.mail-sample',panel).innerHTML=`<small>${app?'Example using '+esc(app.name):'Message preview'}</small>
+<div>To <b>${esc(draft[address()])}</b></div><strong>${esc(draft[active].subject.trim()?msg.subject:'(empty subject)')}</strong>
+<p>${esc(msg.body||'No preset message')}</p>`;
+}
+function draw(){
+err.textContent='';field='body';caret=null;
+const sales=active==='order',type=address(),data=draft[active];
+form.querySelectorAll('[data-mailtab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mailtab===active)));
+const tags=sales?['name','price','currency','description','image','link']:active==='download'?['name','link']:[];
+panel.innerHTML=`<div class="inbox-box">
+<div class="mail-line"><label for="inbox">${sales?'Sales':'Support'} email</label>
+<button type="button" class="mail-reset" data-restore="email">${g('RotateCcw',14)} Restore default</button>
+</div>
+<input id="inbox" name="inbox" aria-label="${sales?'Sales':'Support'} email" type="email" required maxlength="254" spellcheck="false" autocomplete="off" value="${esc(draft[type])}">
+<small>${sales?'Receives purchase requests and sales inquiries.':'Shared by Contact us, download issues and refund requests.'}</small>
+</div>
+<div class="mail-line"><h3>${types[active][1]}</h3>
+<button type="button" class="mail-reset" data-restore="template">${g('RotateCcw',14)} Restore template</button></div>
+<label class="mail-method">Open with<select name="delivery"><option value="gmail" ${data.method==='gmail'?'selected':''}>Gmail in a new tab</option><option value="mailto" ${data.method==='mailto'?'selected':''}>Default email app (mailto)</option></select></label>
+<label>Subject<input name="subject" required maxlength="200" value="${esc(data.subject)}"></label>
+<label>Message<textarea rows="5" name="body" maxlength="4000" placeholder="Leave blank for an empty message">${esc(data.body)}</textarea></label>
+${tags.length?`<div class="mail-tags"><small>Insert</small>${tags.map(k=>`<button type="button" data-token="${k}">{${k}}</button>`).join('')}</div>`:''}
+<details class="mail-preview"><summary>${g('Eye',16)} Preview email ${g('ChevronDown',15)}</summary><div class="mail-sample"></div></details>`;
+for(const n of ['subject','body']){
+const el=form.elements[n];
+el.onblur=()=>{field=n;caret=[el.selectionStart,el.selectionEnd]};
+}
+q('details',panel).ontoggle=ev=>{if(ev.target.open)preview()};
+}
+form.oninput=()=>{err.textContent='';if(q('details',panel).open)preview()};
+form.onclick=ev=>{
+const b=ev.target.closest('button');if(!b)return;
+const {mailtab,restore,token}=b.dataset;
+if(mailtab){read();active=mailtab;draw();return}
+if(restore==='email'){form.elements.inbox.value=defaults[address()];form.oninput();return}
+if(restore==='template'){
+const d=defaults[active];
+form.elements.subject.value=d.subject;form.elements.body.value=d.body;form.elements.delivery.value=d.method;
+field='body';caret=null;form.oninput();return;
+}
+if(token){
+const input=form.elements[field],text='{'+token+'}',end=input.value.length;
+const [a,z]=caret||[end,end];
+if(end+text.length-(z-a)>input.maxLength)return;
+input.focus();input.setRangeText(text,a,z,'end');caret=null;form.oninput();
+}
+};
+form.onsubmit=async ev=>{
+ev.preventDefault();read();
+for(const key of Object.keys(types)){
+const box=key==='order'?'sales':'support';
+if(!links.valid(draft[box])||!draft[key].subject.trim()){
+active=key;draw();
+const bad=!links.valid(draft[box]);err.textContent=bad?'Enter one valid '+box+' email address.':'Enter an email subject.';
+form.elements[bad?'inbox':'subject'].focus();return;
+}
+}
+q('[type=submit]',form).disabled=true;
+_0x1a2={..._0x1a2,email:draft};
+if(_0x1da(draft,defaults))delete _0x1a2.email;
+await _0x27b('Updated store email settings',false,false,'Email draft saved. Choose Store settings → Push to GitHub to publish.');
+};
+draw();
+}
+const _0x29e={
+selection:_0x26d,
 url(path){
 if(!_0x1e8.has(path))return '';
 if(!_0x1ef.has(path))_0x1ef.set(path,URL.createObjectURL(_0x1e8.get(path)));
 return _0x1ef.get(path);
 },
-bar(){return `<div class="adminbar"><div class="wrap"><strong>${g('Settings',18)} Store editor</strong>
-<span>${_0x1b0.length} apps · ${_0x1da(_0x1a9(),window.MX_SITE)?'Catalog':'Draft'}</span>
-<div class="adminbuttons"><button data-admincmd="add">${g('Plus',17)} Add app</button><button data-admincmd="pages">${g('BookOpen',17)} Edit pages</button>
-<button data-admincmd="export">${g('Save',17)} Save changes</button><button data-admincmd="push">${g('CloudUpload',18)} Push to GitHub</button>
-<button data-admincmd="code">${g('FileArchive',17)} Update site from ZIP</button>
-<button data-admincmd="history" aria-label="Editor activity" title="Editor activity">${g('History',19)}</button>
-<button data-admincmd="logout" aria-label="Sign out" title="Sign out">${g('LogOut',18)}</button></div></div></div>`},
+menu:_0x282,status:_0x290,
 editButton(a){return `<button class="editbutton" data-edit="${esc(a.id)}" aria-label="Edit ${esc(a.name)}" title="Edit ${esc(a.name)}">${g('Pencil',16)}</button>`}
 };
-function _0x282(){
+function _0x2a5(){
 document.body.classList.add('locked');
 q('#content').innerHTML=`<section class="login panel">
 <a class="brand" href="../index.html"><img src="../assets/logo.webp" alt="">Media-Xource</a>
@@ -176,11 +321,11 @@ if(same||confirm('The store catalog has changed. Restore your earlier browser dr
 _0x1b0=saved.apps;_0x1a2=saved.pages;_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();toast('Restored your local draft');
 }else{await _0x235()}
 }
-document.body.classList.remove('locked');_0x20b=true;window.MX.start(_0x27b,_0x1b0,_0x1a2);
+document.body.classList.remove('locked');_0x20b=true;window.MX.start(_0x29e,_0x1b0,_0x1a2);
 }catch(error){err.textContent=error.message}finally{submit.disabled=false}
 };
 }
-async function _0x289(file,icon){
+async function _0x2ac(file,icon){
 if(!/^image\/(png|jpe?g|webp|gif|avif|bmp|x-icon|vnd.microsoft.icon)$/.test(file.type))throw Error('Use a PNG, JPEG, WebP, GIF, AVIF, BMP or ICO image.');
 const img=new Image(),url=URL.createObjectURL(file);
 try{
@@ -195,14 +340,15 @@ if(!blob)throw Error('Could not resize this image.');
 return ['assets/'+(icon?'icons':'screenshots')+'/'+_0x1cc()+'.'+blob.type.split('/')[1],blob];
 }finally{URL.revokeObjectURL(url)}
 }
-async function _0x274(event,reset=false,preserve=false){
+async function _0x27b(event,reset=false,preserve=false,notice='Draft updated. Choose Store settings → Save changes or Push to GitHub.'){
 _0x24a.clear();
+_0x25f=false;
 if(!preserve)_0x258=null;
 _0x243();_0x219(event);
 const stored=await _0x235();window.MX.refresh(_0x1b0,reset,_0x1a2);
-toast(stored?'Draft updated. Use Save changes to apply changes.':'Draft is in memory only. Use Save changes before closing.');
+toast(stored?notice:'Draft is in memory only. Use Save changes before closing.');
 }
-function _0x290(id){
+function _0x2b3(id){
 const orig=_0x1b0.find(a=>a.id===id);
 let {name='',category='',status='paid',php,usd,download='',description='',features=[],video:movie='',icon='assets/logo.webp',screenshots=[]}=orig||{};
 const localClip=movie==='assets/previews/recordvector.mp4'?movie:'';
@@ -234,7 +380,11 @@ pop(orig?'Edit app':'Add app',`<form id="editor" class="adminform">
 <label>Features <small>One feature per line</small><textarea name="features" rows="4" required>${esc(features.join('\n'))}</textarea></label>
 <label>Video URL <small>Optional · The video comes first</small><input name="movie" type="url" placeholder="https://" value="${esc(movie)}"></label>
 ${localClip?'<label class="samplecheck"><input type="checkbox" name="keepClip" checked> Keep the sample clip if the video URL is blank</label>':''}
-<p class="hint">YouTube, Google Drive and Streamtape open in a new tab. Direct MP4 and WebM links play inside the gallery.</p>
+<div class="test-clip">
+<div><small>Use a public Streamtape, YouTube, Google Drive, MP4 or WebM link that allows playback here.</small>
+<button class="secondary" type="button" id="testVideo" aria-controls="videoTest" aria-expanded="false">${g('CirclePlay',18)} Test video</button></div>
+<div id="videoTest" hidden class="stage"></div><small role="status" id="playHint"></small>
+</div>
 <div><div class="shotline"><b>Screenshots <span id="nshots"></span></b>
 <label class="upload secondary">${g('ImagePlus',17)} Add images<input name="shots" aria-label="Add screenshots" type="file" accept="image/*" multiple></label></div>
 <div id="shotlist"></div><small>Optional · Up to 12 images. Use the controls to reorder or remove them.</small>
@@ -247,6 +397,27 @@ ${orig?'<button class="square danger" type="button" data-remove aria-label="Remo
 </form>`,'editing');
 const form=q('#editor'),f=form.elements,err=q('.err',form),submit=q('[type=submit]',form);
 dialog.addEventListener('close',()=>{for(const url of urls.values())URL.revokeObjectURL(url)},{once:true});
+const test=q('#testVideo',form),movieBox=q('#videoTest',form),note=q('#playHint',form);
+const urlForMovie=()=>f.movie.value.trim()||(f.keepClip?.checked?localClip:'');
+const clearPlayer=()=>{
+movieBox.replaceChildren();movieBox.hidden=true;note.textContent='';
+test.disabled=!urlForMovie();
+test.setAttribute('aria-expanded','false');
+test.innerHTML=g('CirclePlay',18)+' Test video';
+};
+test.onclick=()=>{
+if(!movieBox.hidden){clearPlayer();return}
+const src=urlForMovie(),kind=video(src);
+if(!kind){note.textContent='Enter a valid HTTPS video URL first.';f.movie.focus();return}
+test.innerHTML=g('X',17)+' Close preview';
+test.setAttribute('aria-expanded','true');
+movieBox.hidden=false;
+window.MX.previewVideo(movieBox,src,f.appName.value||'App preview');
+if(kind!=='direct')note.textContent='If '+kind+' blocks playback, check the sharing and embedding options on the video.';
+movieBox.scrollIntoView({block:'nearest'});
+};
+f.movie.oninput=clearPlayer;if(f.keepClip)f.keepClip.onchange=clearPlayer;
+clearPlayer();
 const sync=()=>{
 for(const mode of ['paid','free','foss']){
 const area=q('#'+mode,form);area.hidden=f.offer.value!==mode && !(mode==='free' && f.offer.value==='foss');
@@ -275,7 +446,7 @@ if(!logo && files.length+screenshots.length>12){err.textContent='You can add up 
 f.iconFile.disabled=f.shots.disabled=submit.disabled=true;
 try{
 for(const file of files){
-const [path,blob]=await _0x289(file,logo);
+const [path,blob]=await _0x2ac(file,logo);
 if(!form.isConnected)return;
 pending.set(path,blob);urls.set(path,URL.createObjectURL(blob));
 if(logo){icon=path;q('#iconPreview').src=preview(path)}else{screenshots.push(path);renderShots()}
@@ -286,12 +457,12 @@ finally{f.iconFile.disabled=f.shots.disabled=submit.disabled=false}
 f.iconFile.onchange=()=>upload(f.iconFile,true);f.shots.onchange=()=>upload(f.shots,false);
 if(orig)q('[data-remove]').onclick=async()=>{
 if(!confirm('Remove '+orig.name+' from your draft?'))return;
-_0x1b0=_0x1b0.filter(a=>a.id!==id);await _0x274('Removed '+orig.name,true);
+_0x1b0=_0x1b0.filter(a=>a.id!==id);await _0x27b('Removed '+orig.name,true);
 };
 form.onsubmit=async ev=>{
 ev.preventDefault();if(submit.disabled)return;
 const val=k=>f[k].value.trim();
-const entry={id:orig?.id||'app-'+_0x1cc(),name:val('appName'),category:val('category'),status:val('offer'),description:val('description'),features:val('features').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),icon,screenshots,video:val('movie')||(f.keepClip?.checked?localClip:'')};
+const entry={id:orig?.id||'app-'+_0x1cc(),name:val('appName'),category:val('category'),status:val('offer'),description:val('description'),features:val('features').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),icon,screenshots,video:urlForMovie()};
 if(!entry.name||!entry.category||!entry.description||!entry.features.length){err.textContent='Enter the app name, category, description and features.';return}
 if(entry.status==='foss'){
 entry.publisher=val('publisher');entry.support=clean(val('support'));entry.project=clean(val('project'));
@@ -306,15 +477,15 @@ if(f.sample?.checked)entry.sample=true;
 submit.disabled=true;
 for(const [k,v] of pending)_0x1e8.set(k,v);
 _0x1b0=orig?_0x1b0.map(a=>a.id===id?entry:a):[entry,..._0x1b0];
-await _0x274((orig?'Edited ':'Added ')+entry.name+' ('+entry.status+')',!orig);
+await _0x27b((orig?'Edited ':'Added ')+entry.name+' ('+entry.status+')',!orig);
 };
 }
-const _0x297={howto:'How to buy?',privacy:'Privacy Policy',refund:'Return / Refund Policy'};
-function _0x29e(){
-pop('Edit pages',`<div class="adminform editmain">${Object.entries(_0x297).map(([id,label])=>
+const _0x2ba={howto:'How to buy?',privacy:'Privacy Policy',refund:'Return / Refund Policy'};
+function _0x2c1(){
+pop('Edit pages',`<div class="adminform editmain">${Object.entries(_0x2ba).map(([id,label])=>
 `<button class="saveoption" data-guide="${id}">${g('Pencil',19)}<span><b>${label}</b><small>${esc(_0x1a2[id].title)}</small></span></button>`).join('')}</div>`);
 }
-function _0x2a5(id){
+function _0x2c8(id){
 const data=_0x1a2[id];
 const row=([h='',p=''])=>`<div class="guide-row">
 <button type="button" class="square danger" data-drop aria-label="Remove block" title="Remove block">${g('Trash2',18)}</button>
@@ -323,9 +494,9 @@ const row=([h='',p=''])=>`<div class="guide-row">
 </div>`;
 const group=(key,label)=>`<section><div class="shotline"><strong>${label}</strong><button type="button" class="secondary" data-append="${key}">${g('Plus',16)} Add</button></div>
 <div id="${key}">${data[key].map(row).join('')}</div></section>`;
-pop('Edit '+_0x297[id],`<form id="guideForm" class="adminform">
+pop('Edit '+_0x2ba[id],`<form id="guideForm" class="adminform">
 <div class="editmain">
-<small>Use {email} for a contact link or {refund} for a refund request. Each line of a multi-line section becomes a bullet.</small>
+<small>Use {sales}, {support} or {refund} to insert an email link. {email} still works. Each line of a multi-line section becomes a bullet.</small>
 <label>Badge<input name="badge" value="${esc(data.badge)}"></label>
 <label>Page title<input name="titleText" required value="${esc(data.title)}"></label>
 <label>Introduction<textarea name="lead" rows="3" required>${esc(data.lead)}</textarea></label>
@@ -351,17 +522,17 @@ const val=k=>form.elements[k].value.trim();
 const read=key=>Array.from(form.querySelectorAll('#'+key+' .guide-row'),r=>[q('input',r).value.trim(),q('textarea',r).value.trim()]);
 _0x1a2={..._0x1a2,[id]:{badge:val('badge'),title:val('titleText'),lead:val('lead'),cards:read('cards'),sections:read('sections'),notice:[val('noticeHead'),val('noticeBody')]}};
 q('button[type=submit]',form).disabled=true;
-await _0x274('Edited '+_0x297[id]);location.hash=id;window.scrollTo(0,0);
+await _0x27b('Edited '+_0x2ba[id]);location.hash=id;window.scrollTo(0,0);
 };
 }
-function _0x2ac(){
+function _0x2cf(){
 _0x243();
 const files=new Map(_0x1e8);
 files.set('logs/editor-'+new Date().toISOString().replace(/[^0-9]/g,'')+'.txt',new Blob([_0x220()],{type:'text/plain'}));
 files.set('data/catalog.js',new Blob([io.catalog(_0x1a9())],{type:'text/javascript'}));
 return files;
 }
-function _0x2b3(){
+function _0x2d6(){
 pop('Editor activity',`<div class="adminform editmain">
 <p>This browser’s last 250 editor events. No passwords, email addresses or customer activity are logged. Each catalog export includes a copy in the logs folder.</p>
 <pre>${esc([..._0x1fd].reverse().join('\n'))}</pre>
@@ -371,28 +542,28 @@ pop('Editor activity',`<div class="adminform editmain">
 ${_0x1b0.some(a=>a.sample)?'<button class="secondary danger" data-admincmd="examples">Remove all sample listings from draft</button>':''}
 </div>`);
 }
-function _0x2ba(){
+function _0x2dd(){
 try{return JSON.parse(localStorage.getItem(_0x1b7))||{}}catch{return {}}
 }
-function _0x2c1(){
-const dest=_0x2ba();
+function _0x2e4(){
+const dest=_0x2dd();
 return `<label>Repository<input name="repo" placeholder="owner/repository" value="${esc(dest.repo)}" required spellcheck="false"></label>
 <div class="columns"><label>Branch<input name="branch" value="${esc(dest.branch||'main')}" required spellcheck="false"></label>
 <label>Store folder<input name="folder" placeholder="Blank for root" value="${esc(dest.folder)}" spellcheck="false"></label></div>
 <label>Repository access token<input name="token" type="password" autocomplete="off" spellcheck="false" required></label>`;
 }
-function _0x2c8(form){
+function _0x2eb(form){
 const f=form.elements;
 const auth={repo:f.repo.value.trim(),branch:f.branch.value.trim(),folder:f.folder.value.trim().replace(/^\/+|\/+$/g,''),token:f.token.value.trim()};
 f.token.value='';
 return auth;
 }
-function _0x2cf({repo,branch,folder}){
+function _0x2f2({repo,branch,folder}){
 try{localStorage.setItem(_0x1b7,JSON.stringify({repo,branch,folder}))}catch{}
 }
-const _0x2d6=(label,list,open=false)=>list.length?`<details class="pathlist" ${open?'open':''}><summary>${label} (${list.length})</summary>
+const _0x2f9=(label,list,open=false)=>list.length?`<details class="pathlist" ${open?'open':''}><summary>${label} (${list.length})</summary>
 <ul>${list.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:'';
-function _0x2dd(){
+function _0x300(){
 pop('Update site from ZIP',`<div class="adminform editmain zip-tool">
 <p>Choose a trusted Media-Xource code patch. You’ll see the changes before anything is published.</p>
 <label class="drop-code">${g('FileArchive',32)}<span>Choose a ZIP or drop it here</span>
@@ -401,7 +572,7 @@ pop('Update site from ZIP',`<div class="adminform editmain zip-tool">
 <div class="zip-summary" hidden></div>
 <div class="protected">${g('ShieldCheck',20)}<span>Catalog, guides, images, logs and domain settings stay in place. Missing files are never deleted.</span></div>
 <form id="repository" autocomplete="off" hidden>
-${_0x2c1()}
+${_0x2e4()}
 <small>Used for this update only. The code ZIP stays in this browser.</small>
 <button class="primary" type="submit">${g('FileCode2',18)} Review GitHub changes</button>
 </form>
@@ -421,7 +592,7 @@ form.elements.token.value='';info.replaceChildren();field.value='';
 lock(true);progress('Inspecting ZIP…');
 try{
 patch=await window.MX_PATCH.read(file);
-info.innerHTML=`<strong>${esc(fileName)}</strong>${_0x2d6('Code files',[...patch.files.keys()])}${_0x2d6('Skipped',patch.skipped)}`;
+info.innerHTML=`<strong>${esc(fileName)}</strong>${_0x2f9('Code files',[...patch.files.keys()])}${_0x2f9('Skipped',patch.skipped)}`;
 info.hidden=form.hidden=false;
 }catch(e){error.textContent=e.message}
 finally{progress('');lock(false)}
@@ -437,13 +608,13 @@ load(e.dataTransfer.files[0]);
 };
 form.onsubmit=async ev=>{
 ev.preventDefault();if(!patch||_0x212)return;
-const auth=_0x2c8(form);
+const auth=_0x2eb(form);
 error.textContent='';lock(true);
 try{
 const review=await io.reviewCode(auth,patch.files,progress);
 const count=review.added.length+review.replaced.length;
 const destination=auth.repo+(auth.folder?'/'+auth.folder:'')+' · '+auth.branch;
-const changes=_0x2d6('Replace',review.replaced,true)+_0x2d6('Add',review.added,true)+_0x2d6('Unchanged',review.same)+_0x2d6('Skipped',patch.skipped);
+const changes=_0x2f9('Replace',review.replaced,true)+_0x2f9('Add',review.added,true)+_0x2f9('Unchanged',review.same)+_0x2f9('Skipped',patch.skipped);
 panel.innerHTML=`<div class="zip-heading"><strong>${count?'Review before publishing':'Already up to date'}</strong>
 <small>${esc(destination)} · ${esc(review.head.slice(0,8))}</small></div>
 <div class="zip-summary"><strong>${esc(fileName)}</strong>${changes}</div>
@@ -458,7 +629,7 @@ if(_0x212)return;
 lock(true);
 try{
 const sha=await review.publish(progress);
-_0x2cf(auth);_0x219('Site code updated in commit '+sha+' ('+count+' files)');
+_0x2f2(auth);_0x219('Site code updated in commit '+sha+' ('+count+' files)');
 panel.innerHTML=`<div class="zip-done">${g('CircleCheck',42)}<h3>Site code pushed to GitHub</h3>
 <a class="link" href="https://github.com/${esc(auth.repo)}/commit/${esc(sha)}" target="_blank" rel="noopener noreferrer">View commit ${esc(sha)}</a>
 <p>Wait for GitHub Pages to finish deploying, then refresh the site and the editor. Save any pending catalog draft before reloading.</p></div>
@@ -475,27 +646,27 @@ q('.cancel',panel).textContent='Close';
 finally{lock(false)}
 };
 }
-function _0x2e4(push=false){
+function _0x307(push=false){
 pop(push?'Push to GitHub':'Save changes',`<div class="adminform editmain">
-<div class="saveinfo">${_0x1b0.length} apps · 3 store pages · ${_0x1e8.size} uploaded images · Editor log</div>
+<div class="saveinfo">${_0x1b0.length} apps · 3 store pages · Email settings · ${_0x1e8.size} uploaded images · Editor log</div>
 <div class="save-local" ${push?'hidden':''}><p>Drafts appear in this editor only. Apply your changes to the store with one of these options.</p>
 ${window.showDirectoryPicker?'<button class="saveoption" data-admincmd="folder">'+g('FolderOpen',24)+'<span><b>Save to store folder</b><small>Choose your Store folder to update its catalog, store pages and images.</small></span></button>':''}
-<button class="saveoption" data-admincmd="zip">${g('FileArchive',24)}<span><b>Download update ZIP</b><small>Includes the catalog, store pages, uploaded images and log. Extract inside Store and replace matching files.</small></span></button>
+<button class="saveoption" data-admincmd="zip">${g('FileArchive',24)}<span><b>Download update ZIP</b><small>Includes the catalog, email settings, store pages, uploaded images and log. Extract inside Store and replace matching files.</small></span></button>
 </div><details ${push?'open':''}><summary>${g('CloudUpload',23)} Save to a GitHub repository</summary>
 <form id="repository" autocomplete="off">
-${_0x2c1()}
-<small>Your token is used only for this push. The catalog, guides, images and log go to your existing store in one commit. Only the repository, branch and folder are remembered.</small>
+${_0x2e4()}
+<small>Your token is used only for this push. The catalog, email settings, guides, images and log go to your existing store in one commit. Only the repository, branch and folder are remembered.</small>
 <button class="primary" type="submit">${g('CloudUpload',18)} Push to GitHub</button>
 </form>
 </details>
 <p class="err" role="alert"></p><p role="status" class="progress"></p>
 </div>`,'exporting');
 q('#repository').onsubmit=ev=>{
-ev.preventDefault();const auth=_0x2c8(ev.target);
-if(confirm('Push apps, guides, images and the editor log to '+auth.repo+'/'+auth.folder+' on branch '+auth.branch+'?'))_0x2eb('repo',auth);
+ev.preventDefault();const auth=_0x2eb(ev.target);
+if(confirm('Push apps, email settings, guides, images and the editor log to '+auth.repo+'/'+auth.folder+' on branch '+auth.branch+'?'))_0x30e('repo',auth);
 };
 }
-async function _0x2eb(mode,auth){
+async function _0x30e(mode,auth){
 if(_0x212)return;
 const err=q('.err',dialog),line=q('.progress',dialog),progress=msg=>line.textContent=msg;
 const key=mode==='repo'?auth.repo+'@'+auth.branch+(auth.folder?'#'+auth.folder:''):'folder',versions=[window.MX_SITE,_0x1a9(),_0x1e1];
@@ -505,14 +676,14 @@ const buttons=dialog.querySelectorAll('button');buttons.forEach(b=>b.disabled=tr
 try{
 const root=mode==='folder'?await window.showDirectoryPicker({mode:'readwrite'}):null;
 _0x219(mode==='repo'?'Repository update requested':mode==='folder'?'Folder update requested':'ZIP export requested');
-const files=_0x2ac();let message;
+const files=_0x2cf();let message;
 if(mode==='zip'){
 io.download(await io.archive(files),'Media-Xource-Update.zip');
 message='Your update ZIP is ready.';
 }else{
 if(mode==='repo'){
 const sha=await io.commit(auth,files,versions,progress);
-_0x2cf(auth);
+_0x2f2(auth);
 message='Changes saved in commit '+sha+'.';
 }else{
 await io.saveTo(root,files,versions);
@@ -534,33 +705,34 @@ dialog.addEventListener('click',ev=>{if(_0x212&&ev.target===dialog)ev.stopImmedi
 document.addEventListener('click',async ev=>{
 const b=ev.target.closest('button');
 if(!b||!_0x20b||_0x212)return;
-if(b.dataset.edit){_0x290(b.dataset.edit);return}
-if(b.dataset.guide){_0x2a5(b.dataset.guide);return}
+if(b.dataset.edit){_0x2b3(b.dataset.edit);return}
+if(b.dataset.guide){_0x2c8(b.dataset.guide);return}
 switch(b.dataset.admincmd){
-case 'code':_0x2dd();break;
+case 'email':_0x297();break;
+case 'code':_0x300();break;
 case 'undo':
 if(_0x258){
 _0x1b0=_0x258.apps;_0x1e8=_0x258.files;
-await _0x274('Restored '+_0x25f(_0x258.count)+' to the draft');
+await _0x27b('Restored '+_0x266(_0x258.count)+' to the draft');
 }
 break;
-case 'pages':_0x29e();break;
-case 'push':_0x2e4(true);break;
-case 'add':_0x290();break;
-case 'export':_0x2e4();break;
-case 'zip':case 'folder':await _0x2eb(b.dataset.admincmd);break;
-case 'history':_0x2b3();break;
+case 'pages':_0x2c1();break;
+case 'push':_0x307(true);break;
+case 'add':_0x2b3();break;
+case 'export':_0x307();break;
+case 'zip':case 'folder':await _0x30e(b.dataset.admincmd);break;
+case 'history':_0x2d6();break;
 case 'log':io.download(new Blob([_0x220()],{type:'text/plain'}),'Media-Xource-Editor-Log.txt');break;
 case 'logout':_0x219('Signed out');location.reload();break;
 case 'reset':
 if(confirm('Discard local edits and return to the catalog loaded when this page opened?')){
-_0x1b0=_0x19b;_0x1a2=window.MX_SITE.pages;_0x1e1=window.MX_SITE;_0x204={};await _0x274('Restored initial catalog',true);
+_0x1b0=_0x19b;_0x1a2=window.MX_SITE.pages;_0x1e1=window.MX_SITE;_0x204={};await _0x27b('Restored initial catalog',true);
 }break;
 case 'examples':
 if(confirm('Remove all listings still marked as samples from your draft?')){
-_0x1b0=_0x1b0.filter(a=>!a.sample);await _0x274('Removed sample listings',true);
+_0x1b0=_0x1b0.filter(a=>!a.sample);await _0x27b('Removed sample listings',true);
 }break;
 }
 });
-_0x282();
+_0x2a5();
 })();
