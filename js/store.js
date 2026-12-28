@@ -13,16 +13,25 @@ const vars=a?{name:a.name,price:_0x1e1(a),currency:_0x1e8,description:a.descript
 image:new URL(a.icon||'assets/logo.webp',origin).href,link:origin+'#app/'+encodeURIComponent(a.id)}:{};
 return _0x1cc.compose(raw,key,vars);
 }
-const _0x1ef=(key,a)=>'href="'+_0x1a2(_0x1d3(key,a).href)+'" target="_blank" rel="noopener noreferrer"';
+// iPadOS may identify itself as desktop Safari.
+const mobileMail=!!navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints>1 && /Macintosh|MacIntel/.test(navigator.userAgent+' '+navigator.platform));
+function mailAttributes(message){
+  if(mobileMail)return 'href="'+_0x1a2(_0x1cc.draftURL(message,'mailto'))+'" data-mobile-mail="'+message.method+'"';
+  return 'href="'+_0x1a2(message.href)+'"'+(message.method==='gmail'?' target="_blank" rel="noopener noreferrer"':'');
+}
+const _0x1ef=(key,a)=>mailAttributes(_0x1d3(key,a));
 function _0x1f6(str,id){
 const settings=_0x1cc.settings(_0x1da.email);
-if(str===window.MX_GUIDES.howto.cards[1]?.[1]&&settings.order.method==='mailto'){
+if(str===window.MX_GUIDES.howto.cards[1]?.[1]&&(mobileMail||settings.order.method==='mailto')){
 str='Select Buy Now to prepare an order in your email app. You can also use Copy email to copy the order details.';
 }
 if(str===window.MX_GUIDES.howto.cards[2]?.[1]&&!settings.order.body.includes('FILL THIS WITH YOUR EMAIL')){
 str='Include an email address you check regularly. Review the app name and price, then send your request to {sales}.';
 }
-if(str===window.MX_GUIDES.privacy.sections[1]?.[1]&&[settings.order,settings.contact].some(o=>o.method!=='gmail')){
+if(mobileMail&&str===window.MX_GUIDES.privacy.sections[1]?.[1]){
+str='Buy Now and Contact us ask your device to open an email draft. If you choose Gmail on the web, Google receives the draft details. We receive your message only when you send it. Your email address, messages and proof of purchase may remain in our mailbox for fulfillment, record keeping and support.';
+}else if(str===window.MX_GUIDES.privacy.sections[1]?.[1]&&[settings.order,settings.contact].some(o=>o.method!=='gmail')){
 const gmail=[settings.order,settings.contact].some(o=>o.method==='gmail');
 str='Buy Now and Contact us prepare a draft in your email app'+(gmail?' or Gmail. Gmail receives the draft details when it opens.':'.')+' We receive the message only if you send it. Your email address, messages and proof of purchase may remain in our mailbox for fulfillment, record keeping and support.';
 }
@@ -31,7 +40,7 @@ return _0x1a2(str).replace(/\{(sales|email|refund|support)\}/g,(_,token)=>{
 const key=token==='refund'?'refund':token==='sales'||token==='email'&&sales?'order':'contact';
 const address=key==='order'?settings.sales:settings.support;
 const link=key==='order'?_0x1cc.compose({...settings,support:address,contact:{method:settings.order.method,subject:'Media-Xource sales inquiry',body:''}},'contact'):_0x1d3(key);
-return '<a class="link" href="'+_0x1a2(link.href)+'" target="_blank" rel="noopener noreferrer">'+_0x1a2(address)+'</a>';
+return '<a class="link" '+mailAttributes(link)+'>'+_0x1a2(address)+'</a>';
 }).replaceAll('\n','<br>');
 }
 const _0x1fd = s => {
@@ -115,9 +124,9 @@ const _0x2ba=()=>`<div class="search" role="search">${_0x1a9('Search',23)}
 const availability=[
   {key:'',label:'All',title:'All apps'},
   {key:'free',label:'Free',title:'Free apps'},
-  {key:'foss',label:'Free Open Source'},
+  {key:'foss',label:'Free Open Source',compact:'Open Source'},
   {key:'paid',label:'Paid',title:'Paid apps'},
-  {key:'soon',label:'Coming Soon'}
+  {key:'soon',label:'Coming Soon',compact:'Soon'}
 ];
 function _0x2c1(compact) {
 const cats=[...new Set(_0x219.map(a=>a.category))].sort();
@@ -127,7 +136,7 @@ ${compact?`<div class="compact">${_0x2ba()}</div>`:`<div class="hero"><h1>Media-
 <section aria-labelledby="resultsTitle"><div class="toolbar">
 <div class="title"><h2 id="resultsTitle">All apps</h2><span id="count" aria-live="polite"></span></div>
 <div class="tools"><div class="types" role="group" aria-label="Availability">
-${availability.map(({key,label})=>`<button type="button" data-type="${key}" aria-controls="results">${label}</button>`).join('')}
+${availability.map(({key,label,compact})=>`<button type="button" data-type="${key}" aria-label="${label}" aria-controls="results">${compact?`<span class="filter-prefix">${label.slice(0,-compact.length)}</span>${compact}`:label}</button>`).join('')}
 </div><label class="filter">${_0x1a9('SlidersHorizontal',17)}<span>${_0x1a2(_0x24a||'All categories')}</span>${_0x1a9('ChevronDown',16)}
 <select id="category" aria-label="Filter by category"><option value="">All categories</option>${cats.map(c=>`<option value="${_0x1a2(c)}" ${c===_0x24a?'selected':''}>${_0x1a2(c)}</option>`).join('')}</select></label>
 <div class="switch" role="group" aria-label="App view"><button title="Grid view" aria-label="Grid view" data-view="grid">${_0x1a9('Grid2X2',19)}</button><button title="List view" aria-label="List view" data-view="list">${_0x1a9('List',21)}</button></div></div>
@@ -316,7 +325,52 @@ ${_0x1fd(a.project)?`<a class="link project" href="${_0x1a2(a.project)}" target=
 </div>`;
 if(media.length)_0x31c(a);
 }
+const emailText=({to,subject,body})=>'To: '+to+'\nSubject: '+subject+'\n\n'+body;
+let mailTimer,mailHelp;
+function removeMailHelp(){
+  clearTimeout(mailTimer);
+  mailHelp?.remove();
+  mailHelp=null;
+}
+function viewMobileDraft(link){
+  removeMailHelp();
+  const url=new URL(link.href);
+  const draft={to:decodeURIComponent(url.pathname),subject:url.searchParams.get('subject')||'',body:url.searchParams.get('body')||''};
+  const web=link.dataset.mobileMail==='gmail'?`<a class="secondary" href="${_0x1a2(_0x1cc.draftURL(draft,'gmail'))}" target="_blank" rel="noopener noreferrer">Gmail on web</a>`:'';
+  _0x289('Email draft',`<div class="draft-body">
+    <textarea readonly class="copytext" rows="8" aria-label="Email details">${_0x1a2(emailText(draft))}</textarea>
+    <div class="draft-actions"><a class="primary" href="${_0x1a2(link.href)}">Open email app</a><button class="secondary" type="button" id="copyDraft">Copy email</button>${web}</div>
+    <p role="status"></p></div>`,'mobile-draft');
+  const input=_0x19b('.draft-body textarea'),status=_0x19b('.draft-body [role=status]');
+  _0x19b('#copyDraft').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(input.value);
+      status.textContent='Email details copied.';
+    }catch{
+      input.focus();input.select();input.setSelectionRange(0,input.value.length);
+      status.textContent='Use Copy on the selected text.';
+    }
+  };
+}
+// Leave the original tap on the mailto link intact. Browsers do not report
+// whether a mail handler is installed. Offer help only while still on this page.
+function offerMailHelp(link){
+  removeMailHelp();
+  mailTimer=setTimeout(()=>{
+    if(document.hidden||!link.isConnected||_0x1c5.open)return;
+    const help=document.createElement('div');
+    help.className='mail-help';
+    help.innerHTML=`<span role="status">Email didn’t open?</span><button type="button" class="show-draft">View draft</button><button type="button" class="square" aria-label="Dismiss email help">${_0x1a9('X',18)}</button>`;
+    _0x19b('.show-draft',help).onclick=()=>viewMobileDraft(link);
+    _0x19b('.square',help).onclick=removeMailHelp;
+    mailHelp=help;
+    document.body.append(help);
+  },1500);
+}
+window.addEventListener('pagehide',removeMailHelp);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)removeMailHelp()});
 function _0x2b3(scroll=true) {
+removeMailHelp();
 if(_0x1b0&&!_0x22e)return;
 if(_0x1c5.open)_0x282();
 document.title='Media-Xource Computer Software Store';
@@ -335,6 +389,8 @@ const b=ev.target.closest('button,a');
 if(!b?.matches('[data-act=menu]'))_0x32a();
 if(!b || (_0x1b0&&!_0x22e))return;
 const d=b.dataset;
+if(d.mobileMail){offerMailHelp(b);return}
+if(!b.closest('.mail-help'))removeMailHelp();
 if(d.policy){
 if(!_0x290.includes(_0x297()))_0x220=location.hash==='#apps'?'#apps':'#home';
 if(_0x297()===d.policy)window.scrollTo(0,0);else location.hash=d.policy;
@@ -365,7 +421,7 @@ case 'reset':_0x243=_0x24a=_0x227='';_0x235=1;_0x2c1(location.hash==='#apps');br
 case 'play':_0x307();break;
 case 'expand':if(_0x1c5.open)_0x282();else {_0x300();_0x258=Number(d.index||0);_0x289(_0x2dd().name,'<div id="largeGallery"></div>','lightbox');_0x30e(_0x2dd())}break;
 case 'copy':{
-const {to,subject,body}=_0x1d3('order',_0x2dd()),txt='To: '+to+'\nSubject: '+subject+'\n\n'+body;
+const txt=emailText(_0x1d3('order',_0x2dd()));
 try{await navigator.clipboard.writeText(txt);_0x27b('Email details copied')}catch{_0x289('Copy email','<textarea class="copytext" rows="12" readonly>'+_0x1a2(txt)+'</textarea>');_0x19b('textarea',_0x1c5).select()}
 break;
 }

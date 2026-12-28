@@ -138,10 +138,35 @@
 }
 @media(max-width:500px){
  .toolbar{gap:10px 6px}
- .toolbar .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;height:auto}
- .toolbar .types button{min-height:36px;padding:4px;font-size:.81rem}
- .toolbar .types button:is([data-type=foss],[data-type=paid],[data-type=soon]){grid-column:span 2}
+ .toolbar .types{
+   display:flex;flex-wrap:nowrap;min-width:0;height:auto;padding:4px;gap:2px;
+   overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin
+ }
+ .toolbar .types button{min-width:44px;min-height:44px;padding:0 6px;font-size:.85rem}
+}
+@media(max-width:460px){
+ .toolbar .filter-prefix{display:none}
+ .toolbar .types button{padding-inline:5px}
 }
 @media(max-width:365px){
- .toolbar .types button{font-size:.76rem;padding-inline:2px}
+ .toolbar .types button{font-size:.79rem;padding-inline:3px}
 }
+
+/* Keep the fallback out of the way of the original email link. */
+.mail-help{
+ position:fixed;z-index:110;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;
+ transform:translateX(-50%);width:min(94%,380px);display:flex;align-items:center;
+ gap:5px;padding:4px 5px 4px 15px;background:var(--surface-card);color:var(--text-primary);
+ border:1px solid var(--border-strong);border-radius:15px;box-shadow:var(--shadow-modal);
+ font-size:.875rem;line-height:1.4
+}
+.mail-help .show-draft{margin-left:auto;white-space:nowrap;min-height:44px;padding:0 6px;color:var(--accent);font-weight:600}
+.mail-help .square{width:42px;height:44px;color:var(--text-secondary)}
+.mobile-draft{width:min(94%,500px)}
+.draft-body{padding:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.draft-body .copytext{margin:0;width:100%;min-width:0;max-height:40dvh;font-size:1rem;line-height:1.45;color:var(--text-primary);border-color:var(--border-strong);overflow-wrap:anywhere}
+.draft-actions{display:flex;gap:8px;flex-wrap:wrap}
+.draft-actions>*{flex:1 0 auto;padding-inline:12px}
+.draft-actions .primary{background:#0067c0;color:white}
+.draft-body [role=status]{font-size:.9rem;color:var(--text-secondary)}
+.draft-body [role=status]:empty{display:none}

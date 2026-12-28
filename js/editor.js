@@ -239,7 +239,8 @@ panel.innerHTML=`<div class="inbox-box">
 </div>
 <div class="mail-line"><h3>${types[active][1]}</h3>
 <button type="button" class="mail-reset" data-restore="template">${g('RotateCcw',14)} Restore template</button></div>
-<label class="mail-method">Open with<select name="delivery"><option value="gmail" ${data.method==='gmail'?'selected':''}>Gmail in a new tab</option><option value="mailto" ${data.method==='mailto'?'selected':''}>Default email app (mailto)</option></select></label>
+<label class="mail-method">Desktop email<select name="delivery"><option value="gmail" ${data.method==='gmail'?'selected':''}>Gmail in a new tab</option><option value="mailto" ${data.method==='mailto'?'selected':''}>Default email app (mailto)</option></select></label>
+<small>On iOS and Android, email links try the default email app first. Customers can also copy the draft.</small>
 <label>Subject<input name="subject" required maxlength="200" value="${esc(data.subject)}"></label>
 <label>Message<textarea rows="5" name="body" maxlength="4000" placeholder="Leave blank for an empty message">${esc(data.body)}</textarea></label>
 ${tags.length?`<div class="mail-tags"><small>Insert</small>${tags.map(k=>`<button type="button" data-token="${k}">{${k}}</button>`).join('')}</div>`:''}

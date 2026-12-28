@@ -27,11 +27,14 @@ function _0x1be(raw,key,vars={}){
 const settings=_0x1b7(raw),item=settings[key];
 const to=key==='order'?settings.sales:settings.support;
 const replace=text=>text.replace(/\{(name|price|currency|description|image|link)\}/g,(m,k)=>vars[k]??m);
-const subject=replace(item.subject).replace(/[\r\n]+/g,' '),body=replace(item.body).replace(/\r?\n/g,'\r\n');
-const href=item.method==='mailto'?
+const subject=replace(item.subject).replace(/[\r\n]+/g,' '),body=replace(item.body).replace(/\r\n?|\n/g,'\r\n');
+const draft={to,subject,body,method:item.method};
+return {...draft,href:draftURL(draft,item.method)};
+}
+function draftURL({to,subject,body},method){
+return method==='mailto'?
 'mailto:'+encodeURIComponent(to).replace('%40','@').replaceAll('%2B','+')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body):
 'https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to,su:subject,body});
-return {to,subject,body,href,method:item.method};
 }
 function _0x1c5(value){
 if(value==='assets/previews/recordvector.mp4')return {kind:'direct',src:value};
@@ -61,5 +64,5 @@ return {kind:'Streamtape',src:'https://streamtape.com/e/'+id+'/'};
 }
 return /\.(mp4|webm)$/i.test(p)?{kind:'direct',src:url.href}:null;
 }
-window.MX_LINKS={settings:_0x1b7,compose:_0x1be,valid:_0x1b0,video:_0x1c5};
+window.MX_LINKS={settings:_0x1b7,compose:_0x1be,draftURL,valid:_0x1b0,video:_0x1c5};
 })();
