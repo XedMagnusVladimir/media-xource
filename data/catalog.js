@@ -2,29 +2,6 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
-      "id": "recordvector",
-      "name": "RecordVector",
-      "category": "Music & audio",
-      "icon": "assets/icons/recordvector.svg",
-      "description": "Record vocal covers with live monitoring, adjustable effects and a backing track. Mix your voice with the music, then export your performance as an audio file or a video.",
-      "features": [
-        "Monitor your voice while you sing",
-        "Shape your sound with EQ, reverb and echo",
-        "Balance your microphone and backing track",
-        "Record a webcam performance or export audio only"
-      ],
-      "screenshots": [
-        "assets/screenshots/recordvector-1.svg",
-        "assets/screenshots/recordvector-2.svg",
-        "assets/screenshots/recordvector-3.svg"
-      ],
-      "video": "assets/previews/recordvector.mp4",
-      "sample": true,
-      "status": "paid",
-      "php": 499,
-      "usd": 9.99
-    },
-    {
       "id": "7-zip",
       "name": "7-Zip",
       "publisher": "Igor Pavlov",
@@ -47,83 +24,6 @@ window.MX_CATALOG = {
       "project": "https://www.7-zip.org/",
       "screenshots": [],
       "video": ""
-    },
-    {
-      "id": "magnus",
-      "name": "Magnus Guitarix",
-      "category": "Music & audio",
-      "icon": "assets/icons/magnus.svg",
-      "description": "Organize your guitar practice, keep lessons with the songs they belong to and make recordings of your progress.",
-      "features": [
-        "Track rhythm, lead and fingerstyle practice",
-        "Keep a list of songs and lessons",
-        "Rehearse with a metronome",
-        "Review your recorded covers"
-      ],
-      "screenshots": [
-        "assets/screenshots/magnus-1.svg",
-        "assets/screenshots/magnus-2.svg"
-      ],
-      "video": "",
-      "sample": true,
-      "status": "paid",
-      "php": 799,
-      "usd": 14.99
-    },
-    {
-      "id": "focus",
-      "name": "FocusFlow",
-      "category": "Productivity",
-      "icon": "assets/icons/focus.svg",
-      "description": "Turn a long to-do list into a focused plan for today. Keep notes close to each task and work through your list with timed focus sessions.",
-      "features": [
-        "Group tasks by project",
-        "Set a focus timer and break interval",
-        "Review completed tasks by date"
-      ],
-      "screenshots": [
-        "assets/screenshots/focus-1.svg",
-        "assets/screenshots/focus-2.svg"
-      ],
-      "video": "",
-      "sample": true,
-      "status": "paid",
-      "php": 299,
-      "usd": 5.99
-    },
-    {
-      "id": "pixel",
-      "name": "Pixel Studio",
-      "category": "Photo & video",
-      "icon": "assets/icons/pixel.svg",
-      "description": "Edit photos and build graphics with a layer-based canvas. Prepare images for your website, videos and social posts.",
-      "features": [
-        "Adjust exposure, tone and color",
-        "Crop and resize images",
-        "Combine photos with text and shapes"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "soon"
-    },
-    {
-      "id": "song",
-      "name": "SongChordMaker",
-      "category": "Music & audio",
-      "icon": "assets/icons/song.svg",
-      "description": "Plan an original song from the first verse to the final chord. Arrange sections, add chords above your lyrics and rehearse with a backing track.",
-      "features": [
-        "Write lyrics with chord symbols",
-        "Arrange the intro, verses, chorus and outro",
-        "Adjust instrumental levels"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "paid",
-      "php": 599,
-      "usd": 11.99
     },
     {
       "id": "flow",
@@ -176,40 +76,6 @@ window.MX_CATALOG = {
       "video": ""
     },
     {
-      "id": "noted",
-      "name": "NoteDock",
-      "category": "Productivity",
-      "icon": "assets/icons/noted.svg",
-      "description": "Keep small notes, checklists and reference material beside your work. Arrange related notes together and find them with a quick search.",
-      "features": [
-        "Pin important notes",
-        "Organize notes with tags",
-        "Export plain text"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "paid",
-      "php": 149,
-      "usd": 2.99
-    },
-    {
-      "id": "vela",
-      "name": "Vela Transport",
-      "category": "Games",
-      "icon": "assets/icons/vela.svg",
-      "description": "Plan bus routes, organize stops and follow a permanent route through the city in this transport simulation project.",
-      "features": [
-        "Set up routes with an editor",
-        "Drive scheduled stops",
-        "Manage passenger boarding"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "soon"
-    },
-    {
       "id": "sharex",
       "name": "ShareX",
       "publisher": "ShareX Team",
@@ -259,22 +125,6 @@ window.MX_CATALOG = {
       "video": ""
     },
     {
-      "id": "vault",
-      "name": "VaultDesk",
-      "category": "Utilities",
-      "icon": "assets/icons/vault.svg",
-      "description": "Organize your local backups and see which project folders need a fresh copy.",
-      "features": [
-        "Choose folders for backup",
-        "Compare backup dates",
-        "Restore individual files"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "soon"
-    },
-    {
       "id": "audacity",
       "name": "Audacity",
       "publisher": "Audacity Team",
@@ -317,22 +167,6 @@ window.MX_CATALOG = {
       "status": "paid",
       "php": 399,
       "usd": 7.99
-    },
-    {
-      "id": "studio",
-      "name": "Studio Meter",
-      "category": "Music & audio",
-      "icon": "assets/icons/studio.svg",
-      "description": "Check your recording levels while you work. Watch input peaks and compare the left and right channels in a compact desktop view.",
-      "features": [
-        "Display stereo levels",
-        "Hold recent peaks",
-        "Select an input device"
-      ],
-      "screenshots": [],
-      "video": "",
-      "sample": true,
-      "status": "soon"
     },
     {
       "id": "vlc-media-player",
