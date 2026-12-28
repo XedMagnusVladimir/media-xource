@@ -1,0 +1,23 @@
+The following unmodified SVG files are from KDE Breeze Icons. They are distributed as editable SVG source under LGPL-3.0-or-later. Copyright 2014 Uri Herrera and KDE contributors.
+https://invent.kde.org/frameworks/breeze-icons
+
+vlc.svg   assets/icons/community/vlc-media-player.svg
+gimp.svg   assets/icons/community/gimp.svg
+blender.svg   assets/icons/community/blender.svg
+handbrake.svg   assets/icons/community/handbrake.svg
+kdenlive.svg   assets/icons/community/kdenlive.svg
+mixxx.svg   assets/icons/community/mixxx.svg
+darktable.svg   assets/icons/community/darktable.svg
+digikam.svg   assets/icons/community/digikam.svg
+synfig_icon.svg   assets/icons/community/synfig-studio.svg
+scribus.svg   assets/icons/community/scribus.svg
+qbittorrent.svg   assets/icons/community/qbittorrent.svg
+filezilla.svg   assets/icons/community/filezilla-client.svg
+syncthing.svg   assets/icons/community/syncthing.svg
+keepass.svg   assets/icons/community/keepass.svg
+joplin.svg   assets/icons/community/joplin.svg
+okular.svg   assets/icons/community/okular.svg
+gcompris-qt.svg   assets/icons/community/gcompris.svg
+bleachbit.svg   assets/icons/community/bleachbit.svg
+
+Other interface symbols include Lucide. See assets/Lucide-License.txt. Some icons are illustrative and belong to this directory design. App names and trademarks belong to their respective owners.
