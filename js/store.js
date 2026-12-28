@@ -287,6 +287,7 @@ function _0x323(a) {
 if(!a){_0x1be.innerHTML='<div class="empty"><h2>App unavailable</h2><a class="link" href="#apps">Browse all apps</a></div>';return}
 document.title=a.name+' · Media-Xource';
 const media=_0x2e4(a);
+const disclaimer=typeof a.disclaimer==='string'?a.disclaimer.trim():'';
 _0x1be.innerHTML=`<div class="wrap detail-view">
 <div class="topline"><a class="back-btn" href="${_0x25f}">${_0x1a9('ChevronLeft',17)}Back to Store</a>${_0x22e?_0x22e.editButton(a):''}</div>
 <section class="detail-hero-card">
@@ -296,6 +297,7 @@ _0x1be.innerHTML=`<div class="wrap detail-view">
 <h1 class="detail-title">${_0x1a2(a.name)}</h1>
 <div class="detail-price-row">${a.status==='paid'?`<span class="detail-price-value">${_0x1e1(a)}</span><span class="price paid">${_0x1e8}</span>`:_0x274(a)}</div>
 </div>${_0x2d6(a)}
+${disclaimer?`<aside class="notice-box app-disclaimer" aria-labelledby="disclaimerTitle">${_0x1a9('FileText',20)}<div><strong id="disclaimerTitle">Disclaimer</strong><p>${_0x1a2(disclaimer)}</p></div></aside>`:''}
 ${a.sample?'<p class="sample">Preview listing · Sample product details and availability.</p>':''}
 </div>
 </div>

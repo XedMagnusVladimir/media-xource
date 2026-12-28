@@ -1,4 +1,9 @@
 /* Storefront */
+.notice-box.app-disclaimer{color:var(--text-primary);background:var(--surface-subtle);border:1px solid var(--border-strong)}
+.app-disclaimer>svg{flex:none;margin-top:1px;color:var(--warn-text)}
+.app-disclaimer>div{min-width:0}
+.app-disclaimer p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-secondary)}
+@media(min-width:806px){.app-disclaimer{margin-top:12px}}
 :root{--round:16px;--shadow:0 1px 2px #11254208,0 4px 12px #18335306;--blue:var(--accent);--bg-canvas:#f5f7fa;--shadow-card:0 2px 4px #12274d06,0 8px 22px #15274706;--text-primary:#152035;--ink:var(--text-primary)}
 :root[data-theme=dark]{--bg-canvas:#14171c;--surface-card:#20242b;--surface-card-hover:#252b33;--surface-input:#181c22;--surface-subtle:#1b1f26;--text-primary:#f2f5f9;--text-secondary:#cad2de;--text-muted:#a5b1c1;--shadow:0 2px 6px #0002;--shadow-card:var(--shadow);--shadow-card-hover:0 5px 18px #0003;--accent:#7bc6ff;--accent-soft:#2a3e53;--accent-hover:#a2d6ff}
 :root{font-kerning:normal;-webkit-font-smoothing:antialiased}

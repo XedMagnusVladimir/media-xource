@@ -550,6 +550,8 @@ pop(orig?'Edit app':'Add app',`<form id="editor" class="adminform">
 <small>Includes a third-party notice. The media section stays hidden until you add a video or screenshot.</small>
 </div>
 <label>Description<textarea name="description" rows="4" required>${esc(description)}</textarea></label>
+<label>Disclaimer <small>Optional</small><textarea name="disclaimer" rows="3" aria-describedby="disclaimerHint" placeholder="This app hasn’t been tested on all devices. Compatibility is not guaranteed.">${esc(orig?.disclaimer)}</textarea></label>
+<small class="hint" id="disclaimerHint">Appears below the standard notice on this app’s page. Leave blank to hide it.</small>
 <label>Features <small>One feature per line</small><textarea name="features" rows="4" required>${esc(features.join('\n'))}</textarea></label>
 <label>Video URL <small>Optional · The video comes first</small><input name="movie" type="url" placeholder="https://" value="${esc(movie)}"></label>
 ${localClip?'<label class="samplecheck"><input type="checkbox" name="keepClip" checked> Keep the sample clip if the video URL is blank</label>':''}
@@ -639,6 +641,8 @@ ev.preventDefault();if(submit.disabled)return;
 const val=k=>f[k].value.trim();
 const entry={id:orig?.id||'app-'+_0x1cc(),name:val('appName'),category:val('category'),status:val('offer'),description:val('description'),features:val('features').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),icon,screenshots,video:urlForMovie()};
 if(!entry.name||!entry.category||!entry.description||!entry.features.length){err.textContent='Enter the app name, category, description and features.';return}
+const disclaimer=val('disclaimer');
+if(disclaimer)entry.disclaimer=disclaimer;
 if(entry.status==='foss'){
 entry.publisher=val('publisher');entry.support=clean(val('support'));entry.project=clean(val('project'));
 if(!entry.publisher||!entry.support||(val('project')&&!entry.project)){err.textContent='Enter a developer name and valid HTTPS links.';return}
