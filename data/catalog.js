@@ -2,6 +2,56 @@ window.MX_CATALOG = {
   "schema": 2,
   "apps": [
     {
+      "id": "app-605bd67f647c9872af",
+      "name": "Multi Pro Workspace",
+      "category": "Productivity",
+      "status": "paid",
+      "description": "Developed by Media-xource, Multi Pro Workspace is a portable, dark-themed multi-profile browser for 64-bit Windows 10 and later built to keep separate accounts, projects, and web sessions neatly isolated. Organize your workflow across up to four simultaneous workspaces—each with its own tabs, custom proxy and DNS settings, optional password locks, and portable cookie syncing that travels right inside a single local folder. Spin up 1 to 50 isolated instances at once with a Universal Address bar, 135 desktop and mobile User-Agent presets, per-profile fingerprint masking, optional timezone and geolocation syncing, and a floating in-tab manager for unpacked or CRX/ZIP extensions. Rounded out by multi-source proxy scraping and testing tools, a CSV-importable Password Vault with smart autofill, and a bundled WebView2 runtime installer, Multi Pro Workspace puts multi-session browsing in one place.",
+      "features": [
+        "Workspaces & Multi-Instance Browsing",
+        "Up to 4 simultaneous workspaces: Keep separate workspaces open side by side on a vertical rail—each preserving its own tabs—with search, a collapsible sidebar, and inline Open, Open w/ Profiles, Rename, and Delete controls.",
+        "Launch 1–50 instances at once: Create single or bulk isolated profiles organized automatically into collapsible groups, complete with Open, Save, Close, and Delete Group actions plus individual profile controls.",
+        "11 built-in site categories: Start quickly with curated presets for Social Media, Email, Streaming, Cloud Storage, AI, Shopping, Jobs, Knowledge Sites, Search Engines, Google, or any custom link.",
+        "Universal Address bar: Enter a URL or search term once and hit Go All to navigate every open profile tab simultaneously.",
+        "Per-tab browser controls: Back, Forward, Refresh, in-tab popup handling, automatic retry on slow loads, Toggle Mute, Clear Cache, Rename Profile, Change Proxy, Change User-Agent, Desktop Site Mode, Force Mobile Desktop, and Save Current Active Tab.",
+        "Active background tabs: Keeps background tabs running without throttling, and supports incognito launches when Remember Session is unchecked.",
+        "Isolation, Portability & Profile Locking",
+        "Portable local storage: Stores workspaces, proxy lists, vault data, and each profile's isolated WebView2 cache inside MultiPro_PortableData right next to the app executable.",
+        "Portable cookie syncing: Exports session cookies every 30 seconds and restores them on launch so logged-in sessions can move with the app folder across Windows PCs.",
+        "Password-locked profiles: Lock individual profiles behind a salted SHA-256 hashed password prompt before they open.",
+        "Bundled WebView2 setup: Checks for Microsoft Edge WebView2 on launch and installs the embedded setup silently if it is missing (requires Windows administrator approval).",
+        "Privacy, Spoofing & Network Controls",
+        "135 User-Agent presets: Switch between Windows 11, Windows 10, macOS, Linux, Chrome OS, Android, iOS, and iPadOS configurations across Chrome, Edge, Firefox, Brave, Opera, and Safari, or enter your own string.",
+        "Fingerprint & client-hint masking: Applies per-profile Client Hints, hides WebView2/WebDriver and Edge/Brave markers, spoofs GPU strings, CPU core counts, and device memory, adds subtle canvas and audio noise, and suppresses page visibility/focus-loss events.",
+        "Optional timezone & geolocation sync: Matches each proxied profile's timezone and coordinates to its proxy IP via ip-api.com (with caching to avoid slowdowns), controlled by global and per-workspace toggles.",
+        "Proxy & DNS controls: Supports HTTP, SOCKS4, and SOCKS5 proxies with WebRTC handling rules, per-profile custom DNS servers, a one-click Flush DNS button, quick Change Proxy, and a Run All Without Proxy bypass toggle.",
+        "Built-In Bulk Proxy Manager",
+        "6-source proxy scraper: Pull 1 to 500 free proxies from free-proxy-list.net, ProxyScrape (HTTP, SOCKS4, SOCKS5), PubProxy, and Geonode, with optional filtering across 69 countries or all regions.",
+        "Import, test & auto-assign: Load .txt proxy lists, test proxies concurrently against api.ipify.org, cancel anytime with Abort, recheck saved lists to drop dead entries, and auto-assign unused working proxies when creating bulk instances.",
+        "Startup check & live tracking: Verifies assigned proxies on launch and replaces dead entries from your saved working list when available, while sorting proxies into Available and In Use (showing which profile holds each IP).",
+        "In-Tab Extension Manager",
+        "Folder & CRX/ZIP imports: Load unpacked extension folders or import .crx/.zip packages that extract cleanly and propagate across workspace profiles and open tabs, with Chromium Developer Mode enabled automatically.",
+        "Floating session-locked overlays: Open extension popups with one click in a draggable, resizable window right inside the isolated tab, inspect options or HTML pages, toggle extensions on or off, or remove them.",
+        "Password Vault & Smart Autofill",
+        "CSV import & quick lookup: Import saved logins from CSV files, browse credentials grouped by website, search by site, email, or username, copy usernames or passwords in one click, and clear the vault anytime.",
+        "Auto-fill & session bar: Automatically fills matching login forms—including JavaScript-driven inputs—as pages load, and displays the active account with a quick Copy Password button in the top status bar.",
+        "Made for Windows",
+        "Self-contained dark UI: Built as a single-file 64-bit WinUI app for Windows 10 (version 1809+) and later, featuring a dark Mica backdrop, live session stats bar, and a built-in monospace System Log with one-click Clear."
+      ],
+      "icon": "assets/icons/831261b0a004232cca.png",
+      "screenshots": [
+        "assets/screenshots/7413fc68b6c5dc364c.webp",
+        "assets/screenshots/062a199e830ac9bbb3.webp",
+        "assets/screenshots/22300bdfcbff0781b8.webp",
+        "assets/screenshots/8d28db975c791329ea.webp",
+        "assets/screenshots/991550c3ea17348a68.webp",
+        "assets/screenshots/28475c5fa5238ff11a.webp"
+      ],
+      "video": "",
+      "php": 2500,
+      "usd": 30
+    },
+    {
       "id": "app-06aa0e16c946cff6b3",
       "name": "Xed Vault",
       "category": "Productivity",
@@ -35,7 +85,11 @@ window.MX_CATALOG = {
         "Sleek dark experience: Crafted for Windows 10 and later with a dark navy-and-black design, crisp multi-monitor scaling, maximized launch, and a bottom progress bar tracking active tasks."
       ],
       "icon": "assets/icons/000be535cba279a5f7.png",
-      "screenshots": [],
+      "screenshots": [
+        "assets/screenshots/06f7f96d70d7d80519.webp",
+        "assets/screenshots/bc07ec3a73fa8a15bc.webp",
+        "assets/screenshots/f8a5f113be08b9737e.webp"
+      ],
       "video": "",
       "php": 1500,
       "usd": 25
