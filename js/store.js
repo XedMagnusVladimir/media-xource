@@ -132,7 +132,8 @@ _0x19b('[data-act=clear]').hidden=!_0x235;
 _0x19b('kbd').hidden=!!_0x235;
 document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===_0x22e));
 const out=_0x19b('#results');out.className=_0x22e;
-out.innerHTML=found.slice((_0x227-1)*size,_0x227*size).map(a=>`
+const visible=found.slice((_0x227-1)*size,_0x227*size);
+out.innerHTML=visible.map(a=>`
 <article class="card">
 <a href="#app/${_0x1a2(a.id)}" class="cardlink">
 <img class="appicon" src="${_0x1a2(_0x25f(a.icon))}" alt="">
@@ -151,6 +152,7 @@ else if(Math.abs(_0x227-n)===2)p+='<span>…</span>';
 p+=btn(_0x227+1,_0x1a9('ChevronRight'),'Next page');
 }
 _0x19b('#pages').innerHTML=p;
+_0x220?.selection?.(found,visible,JSON.stringify([_0x235,_0x219,_0x23c]));
 }
 function _0x2cf(a) {
 const origin=location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname)?'https://media-xource.tech/':new URL(_0x1b7||'./',location.href).href;

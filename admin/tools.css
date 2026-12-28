@@ -1,0 +1,95 @@
+/* Admin-only selection and code updates */
+.adminbar .wrap{gap:12px}
+.adminbuttons{gap:7px}
+.adminbuttons button{padding-inline:10px;white-space:nowrap}
+.adminbuttons [data-admincmd=code]{background:#1d4278;box-shadow:inset 0 0 0 1px #76bdff5c}
+.adminbuttons [data-admincmd=code]:hover{background:#275692}
+#selection{position:sticky;top:8px;z-index:2;border-radius:14px;background:var(--surface-card);color:var(--text-primary);border:1px solid var(--border-subtle);box-shadow:var(--shadow-sm);padding:9px 14px;margin-bottom:17px}
+.bulktools,.undoline,.undoline button,.bulktools label,.delete-picks,.protected,.zip-done,.zip-tool .drop-code{display:flex;align-items:center;gap:8px}
+.bulktools,.undoline{flex-wrap:wrap;font-size:.9rem;gap:14px}
+.bulktools button,.undoline button{min-height:36px;border-radius:9px;font-weight:600;color:var(--accent);padding:6px 11px}
+.bulktools button:not(:disabled):hover,.undoline button:hover{background:var(--accent-soft)}
+.bulktools label{min-height:36px;cursor:pointer;white-space:nowrap}
+.pickcount{margin-left:auto;color:var(--text-secondary);font-size:.87rem}
+.bulktools .delete-picks,.bulk-confirm .delete-picks,.bulktools .delete-picks:not(:disabled):hover{color:white;background:#c73247;justify-content:center}
+.bulktools .delete-picks:not(:disabled):hover,.bulk-confirm .delete-picks:hover{background:#a11c32}
+.bulktools .delete-picks:disabled{background:var(--surface-subtle);color:var(--muted);opacity:1;box-shadow:inset 0 0 0 1px var(--border)}
+.undoline{justify-content:space-between;color:var(--text-secondary)}
+.undoline:has(+.bulktools:not([hidden])){border-bottom:1px solid var(--border-subtle);margin-bottom:6px;padding-bottom:6px}
+.card .pick-app{position:absolute;top:9px;left:9px;border-radius:9px;display:grid;place-items:center;width:35px;height:35px;cursor:pointer;background:var(--surface-card)}
+.bulktools input,.pick-app input{accent-color:#1765df;width:18px;height:18px;margin:0;cursor:pointer}
+.card.picked{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow-sm)}
+.grid .cardlink{padding-top:36px}
+.list .cardlink{padding-left:60px}
+.list .card .pick-app{top:50%;transform:translateY(-50%);left:13px}
+.list .viewbtn{margin-right:26px}
+.remove-list,.pathlist ul{list-style:none;padding:0;max-height:min(34vh,320px);overflow:auto;border:1px solid var(--border-subtle);border-radius:12px}
+.remove-list li{display:flex;align-items:center;padding:9px 14px;gap:12px;font-size:.9rem;overflow-wrap:anywhere}
+.remove-list img{width:32px;height:32px;object-fit:contain}
+.remove-list li+li,.pathlist li+li{border-top:1px solid var(--border-subtle)}
+.bulk-confirm small{color:var(--text-secondary)}
+.zip-tool{gap:15px;font-size:.92rem}
+.zip-tool p{color:var(--text-secondary)}
+.zip-tool p.err{color:var(--danger)}
+.zip-tool .drop-code{position:relative;padding:19px 10px;border-radius:15px;flex-direction:column;justify-content:center;background:var(--surface-subtle);border:1.5px dashed var(--accent);text-align:center;color:var(--accent);cursor:pointer;overflow:hidden}
+.zip-tool .drop-code small{margin:0}
+.zip-tool .drop-code:hover,.zip-tool .drop-code:focus-within,.zip-tool .drop-code.over{background:var(--accent-soft)}
+.zip-summary{display:grid;gap:8px;min-width:0}
+.zip-summary strong,.zip-tool .zip-heading,.zip-tool .err{overflow-wrap:anywhere}
+.zip-summary .pathlist{padding:10px 13px}
+.pathlist summary{font-size:.88rem;color:var(--text-secondary)}
+.pathlist summary:after{content:'+';color:var(--blue);margin-left:auto;font-size:1rem}
+.pathlist[open] summary:after{content:'−'}
+.pathlist ul{margin:8px 0 0;max-height:155px;font: .8rem/1.5 Consolas,monospace;color:var(--text-secondary);background:var(--surface-subtle);overflow-wrap:anywhere}
+.pathlist li{padding:7px 10px}
+.protected{align-items:flex-start;padding:13px;border-radius:12px;color:var(--info-text);background:var(--info-bg);font-size:.85rem}
+.zip-tool #repository{margin-top:0}
+.zip-heading strong{font-size:1.1rem}
+.zip-tool .progress{color:var(--accent);font-weight:600}
+.zip-tool .progress:not(:empty):before{content:'';display:inline-block;vertical-align:-2px;box-sizing:border-box;width:15px;height:15px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;margin-right:9px;animation:progress-turn .85s linear infinite}
+@keyframes progress-turn{to{transform:rotate(360deg)}}
+.zip-done{flex-direction:column;gap:12px;padding-block:14px;text-align:center}
+.zip-done svg{color:var(--free-text)}
+.zip-done h3{font-size:1.18rem}
+@media(max-width:1210px){
+ .adminbuttons{margin:0;width:100%;justify-content:space-between;gap:5px}
+ .adminbar .wrap>span{margin-left:auto}
+ .adminbuttons button{font-size:.85rem;padding-inline:8px;gap:5px}
+}
+@media(max-width:815px){
+ .adminbar .wrap{max-width:100%}
+ .adminbar .adminbuttons{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto auto;gap:6px}
+ .adminbuttons button{justify-content:center;min-width:0}
+ .adminbuttons [data-admincmd=code]{grid-column:1/-1;grid-row:2}
+ .adminbuttons [data-admincmd=history]{grid-column:5;grid-row:1}
+ .bulktools{gap:6px;font-size:.84rem}
+ .bulktools button{padding:6px 8px}
+ .list .cardlink{padding-left:53px}
+ .list .card .pick-app{left:7px}
+ .list .viewbtn{margin-right:15px}
+}
+@media(max-width:640px){
+ .adminbar .adminbuttons{grid-template-columns:1fr 1.26fr auto}
+ .adminbuttons [data-admincmd=history]{grid-column:3;grid-row:1}
+ .adminbuttons [data-admincmd=code]{grid-row:3}
+ #selection{padding:7px 10px;top:4px}
+ .bulktools{display:grid;grid-template-columns:1fr auto auto;gap:3px 5px}
+ .bulktools label{grid-column:1;grid-row:1}
+ .bulktools .all-matches{grid-column:2/4;grid-row:1;justify-self:end}
+ .pickcount{grid-row:2;grid-column:1;margin:0;font-size:.81rem}
+ .bulktools .delete-picks{gap:5px}
+ .grid .cardlink:has(+.editbutton){padding-top:41px}
+ .list .card .pick-app,.card .pick-app{top:5px;transform:none;left:5px;width:32px;height:32px}
+ .list .cardlink{padding:42px 13px 14px}
+ .list .meta h3{padding-right:0}
+ .bottomrow{flex-wrap:wrap}
+ .bulk-confirm .bottomrow button,.zip-tool .bottomrow button{padding-inline:12px}
+}
+@media(max-width:365px){
+ .adminbuttons button{font-size:.75rem}
+ .bulktools{font-size:.78rem}
+ .pickcount{font-size:.77rem}
+ .bulktools button{padding:6px}
+ .bulktools .delete-picks svg{display:none}
+}
+@media(max-height:480px){#selection{position:static}}
