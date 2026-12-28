@@ -129,12 +129,11 @@ _0x19b('#query').oninput=ev=>{_0x243=ev.target.value;_0x235=1;_0x2c8()};
 _0x19b('#category').onchange=ev=>{_0x24a=ev.target.value;_0x19b('.filter span').textContent=_0x24a||'All categories';_0x235=1;_0x2c8()};
 _0x2c8();
 }
-const _0x2cf=new Map(window.MX_COMMUNITY.map((a,i)=>[a.id,i]));
+// Keep the editor’s catalog order when filtering, searching and paging.
 function _0x2c8() {
 const words=_0x243.trim().toLowerCase().split(/\s+/);
 document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===_0x227));
 const found=_0x219.filter(a=>(!_0x227||_0x227===a.status) && (!_0x24a||a.category===_0x24a) && words.every(w=>[a.name,a.publisher,a.category,a.description,...a.features].join(' ').toLowerCase().includes(w)));
-if(_0x227==='foss')found.sort((a,b)=>(_0x2cf.get(a.id)??-1)-(_0x2cf.get(b.id)??-1));
 const size=_0x23c==='grid'?15:10;
 const total=Math.ceil(found.length/size);
 _0x235=Math.max(1,Math.min(_0x235,total));

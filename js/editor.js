@@ -70,7 +70,16 @@ if(!toggle){
 toggle=document.createElement('button');toggle.id='selectMode';toggle.type='button';
 q('.title').append(toggle);
 }
+let reorder=q('#orderMode');
+if(!reorder){
+reorder=document.createElement('button');
+reorder.id='orderMode';reorder.type='button';reorder.dataset.admincmd='order';
+reorder.title='Rearrange all apps';reorder.setAttribute('aria-label','Rearrange apps');
+reorder.innerHTML=g('GripVertical',16)+'<span>Reorder</span>';
+toggle.after(reorder);
+}
 const showMode=()=>{
+reorder.hidden=_0x25f||_0x1b0.length<2;
 bar.hidden=!_0x25f&&!_0x258;
 toggle.hidden=!found.length;
 toggle.innerHTML=_0x25f?g('X',16)+'<span>Done</span>':g('ListChecks',17)+'<span>Select</span>';
@@ -143,7 +152,7 @@ const item=(cmd,icon,label)=>`<button type="button" data-admincmd="${cmd}">${g(i
 return `<button type="button" id="settingsButton" title="Store settings" aria-label="Store settings" aria-expanded="false" aria-controls="settingsMenu">${g('Settings',19)}</button>
 <div id="settingsMenu" role="group" aria-label="Store settings" hidden>
 <strong>Store settings</strong>
-${item('add','Plus','Add app')}${item('pages','BookOpen','Edit pages')}${item('email','Mail','Email settings')}
+${item('add','Plus','Add app')}${item('order','GripVertical','Rearrange apps')}${item('pages','BookOpen','Edit pages')}${item('email','Mail','Email settings')}
 <hr>${item('export','Save','Save changes')}${item('push','CloudUpload','Push to GitHub')}${item('code','FileArchive','Update site from ZIP')}
 <hr>${item('history','History','Editor activity')}${item('logout','LogOut','Sign out')}
 </div>`;
@@ -708,6 +717,13 @@ if(!b||!_0x20b||_0x212)return;
 if(b.dataset.edit){_0x2b3(b.dataset.edit);return}
 if(b.dataset.guide){_0x2c8(b.dataset.guide);return}
 switch(b.dataset.admincmd){
+case 'order':
+if(_0x1b0.length<2){toast('Add at least two apps to rearrange them.');break}
+window.MX_ORDER.open(_0x1b0,async ordered=>{
+_0x1b0=ordered;
+await _0x27b('Rearranged the app catalog',false,false,'App order saved to draft. Use Save changes or Push to GitHub to publish.');
+});
+break;
 case 'email':_0x297();break;
 case 'code':_0x300();break;
 case 'undo':
