@@ -274,3 +274,28 @@ dialog.order-window[open]{display:flex;flex-direction:column;width:min(94vw,680p
  .order-top p{display:none}
  .order-item{height:54px}
 }
+
+/* Paid listings and site backups */
+#paid,.backup-git,.backup-local,.draft-option{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#paid .price-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#paid .price-modes span{white-space:nowrap;font-size:clamp(.74rem,3.3vw,.91rem);letter-spacing:-.02em}
+#paid input[readonly]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-ring)}
+.rate-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.rate-info:has([hidden]){display:none}
+.rate-info .rate-status{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.rate-info .failed{color:var(--danger)}
+.rate-refresh{font-size:.84rem;font-weight:600;color:var(--accent);padding-block:4px}
+.rate-refresh:hover{text-decoration:underline}
+.rate-refresh:disabled{opacity:.6}
+#backupForm .backup-source{grid-template-columns:repeat(2,minmax(0,1fr))}
+#backupForm .draft-option{padding:14px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border-subtle);gap:5px}
+#backupForm .draft-option small{margin-left:23px}
+#backupForm .drop-code{display:grid;position:relative;justify-items:center;cursor:pointer;border:1px dashed var(--accent);border-radius:12px;gap:5px;padding:18px;text-align:center;color:var(--accent);background:var(--accent-soft);overflow:hidden}
+#backupForm .drop-code input{inset:0}
+#backupForm .drop-code:focus-within{outline:2px solid var(--accent)}
+#backupName,.exporting .progress,.exporting .err{overflow-wrap:anywhere}
+.exporting .bottomrow{flex-wrap:wrap}
+@media(max-width:380px){
+ #paid .price-modes span{font-size:.7rem}
+ #paid .columns{grid-template-columns:1fr}
+}

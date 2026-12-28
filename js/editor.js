@@ -43,7 +43,7 @@ try{
 await new Promise((ok,fail)=>{
 const tx=_0x1f6.transaction('drafts','readwrite');
 tx.oncomplete=ok;tx.onerror=tx.onabort=()=>fail(tx.error);
-tx.objectStore('drafts').put({base:window.MX_SITE,baseline:_0x1e1,..._0x1a9(),files:_0x1e8,last:_0x204},_0x1be);
+tx.objectStore('drafts').put({base:window.MX_SITE,baseline:_0x1e1,..._0x1a9(),files:_0x1e8,imageIds:io.imageIds(_0x1e8),last:_0x204},_0x1be);
 });
 return true;
 } catch{return false}
@@ -156,7 +156,7 @@ return `<button type="button" id="settingsButton" title="Store settings" aria-la
 <div id="settingsMenu" role="group" aria-label="Store settings" hidden>
 <strong>Store settings</strong>
 ${item('add','Plus','Add app')}${item('order','GripVertical','Rearrange apps')}${item('pages','BookOpen','Edit pages')}${item('email','Mail','Email settings')}
-<hr>${item('export','Save','Save changes')}${item('push','CloudUpload','Push to GitHub')}${item('code','FileArchive','Update site from ZIP')}
+<hr>${item('export','Save','Save changes')}${item('push','CloudUpload','Push to GitHub')}${item('backup','Download','Download whole site as ZIP')}${item('code','FileArchive','Update site from ZIP')}
 <hr>${item('history','History','Editor activity')}${item('logout','LogOut','Sign out')}
 </div>`;
 }
@@ -349,12 +349,12 @@ saved={...saved,...normalize(saved.apps),base:normalize(saved.base),baseline:nor
 last:Object.fromEntries(Object.entries(saved.last||{}).map(([key,s])=>[key,normalize(s)]))};
 }
 if(saved && _0x1da(saved.apps,_0x19b) && _0x1da(saved.pages,window.MX_SITE.pages)){
-_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();
+_0x1e8=saved.files;io.restoreIds(_0x1e8,saved.imageIds);_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();
 }else if(saved){
 const same=_0x1da(saved.base,window.MX_SITE)||Object.values(saved.last||{}).some(a=>_0x1da(a,window.MX_SITE));
 if(!same)_0x219('Loaded catalog differs from last known copy. Draft review requested.');
 if(same||confirm('The store catalog has changed. Restore your earlier browser draft? Cancel opens the current store catalog.')){
-_0x1b0=saved.apps;_0x1a2=saved.pages;_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();toast('Restored your local draft');
+_0x1b0=saved.apps;_0x1a2=saved.pages;_0x1e8=saved.files;io.restoreIds(_0x1e8,saved.imageIds);_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();toast('Restored your local draft');
 }else{await _0x235()}
 }
 document.body.classList.remove('locked');_0x20b=true;window.MX.start(_0x29e,_0x1b0,_0x1a2);
@@ -425,6 +425,93 @@ _0x243();_0x219(event);
 const stored=await _0x235();window.MX.refresh(_0x1b0,reset,_0x1a2);
 toast(stored?notice:'Draft is in memory only. Use Save changes before closing.');
 }
+// Prices are snapshots. No exchange-rate call runs on the public storefront.
+function priceEditor(form){
+  const fields=form.elements,box=q('#paid',form),status=q('.rate-status',box),refresh=q('.rate-refresh',box);
+  const hint=q('.price-hint',box);
+  let quote=null,request=null;
+  const mode=()=>fields.offer.value==='paid'?fields.priceMode.value:'manual';
+  function stop(){
+    request?.abort();
+    request=null;
+    refresh.disabled=false;
+  }
+  function calculate(){
+    const direction=mode();
+    if(direction==='manual')return true;
+    if(!quote)return false;
+    const base=fields[direction],target=direction==='usd'?fields.php:fields.usd;
+    const value=base.valueAsNumber;
+    base.setCustomValidity('');
+    if(!base.validity.valid||!(value>0)){
+      target.value='';
+      return false;
+    }
+    // Work in integer cents and round once, including exact half-cent prices.
+    const source=BigInt(Math.round(value*100));
+    const factor=direction==='usd'?quote.units:quote.scale;
+    const divisor=direction==='usd'?quote.scale:quote.units;
+    const cents=(source*factor+divisor/2n)/divisor;
+    if(cents<1n||cents>99999999900n){
+      target.value='';
+      base.setCustomValidity('The converted price must be between 0.01 and 999,999,999. Change the amount or select Manual.');
+      return false;
+    }
+    target.value=(Number(cents)/100).toFixed(2);
+    return true;
+  }
+  async function loadRate(){
+    stop();
+    const active=new AbortController();
+    request=active;
+    const timer=setTimeout(()=>active.abort(),10000);
+    quote=null;
+    refresh.disabled=true;
+    status.textContent='Getting the latest USD/PHP rate…';
+    status.classList.remove('failed');
+    try{
+      const response=await fetch('https://api.frankfurter.dev/v2/rate/USD/PHP',{
+        signal:active.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
+      });
+      if(!response.ok)throw Error();
+      const {date,base,quote:currency,rate}=await response.json();
+      if(request!==active||!form.isConnected)return;
+      const day=Date.parse(date+'T00:00:00Z'),age=Date.now()-day;
+      if(base!=='USD'||currency!=='PHP'||!Number.isFinite(rate)||rate<=0||
+        !/^\d+(\.\d{1,12})?$/.test(String(rate))||!Number.isFinite(day)||
+        new Date(day).toISOString().slice(0,10)!==date||age< -86400000||age>7*86400000)throw Error();
+      const [whole,decimal='']=String(rate).split('.');
+      quote={units:BigInt(whole+decimal),scale:10n**BigInt(decimal.length)};
+      status.textContent='US$1 = ₱'+rate+' · '+date+' · Frankfurter';
+      calculate();
+    }catch{
+      if(request!==active||!form.isConnected)return;
+      status.classList.add('failed');
+      status.textContent='No recent rate available. Retry or choose Manual to enter both prices.';
+    }finally{
+      clearTimeout(timer);
+      if(request===active){request=null;refresh.disabled=false}
+    }
+  }
+  function syncMode(){
+    const direction=mode(),manual=direction==='manual';
+    for(const key of ['php','usd']){
+      fields[key].readOnly=!manual&&key!==direction;
+      fields[key].setCustomValidity('');
+    }
+    refresh.hidden=status.hidden=manual;
+    hint.textContent=manual?'Enter both prices independently or choose a conversion above.':
+      'Enter the '+direction.toUpperCase()+' price. Both prices stay fixed after saving.';
+    if(manual){stop();quote=null}
+    else if(quote)calculate();
+    else if(!request)loadRate();
+  }
+  fields.priceMode.forEach(input=>input.onchange=syncMode);
+  for(const key of ['php','usd'])fields[key].addEventListener('input',calculate);
+  refresh.onclick=loadRate;
+  dialog.addEventListener('close',stop,{once:true});
+  return {syncMode,calculate};
+}
 function _0x2b3(id){
 const orig=_0x1b0.find(a=>a.id===id);
 let {name='',category='',status='paid',php,usd,download='',description='',features=[],video:movie='',icon='assets/logo.webp',screenshots=[]}=orig||{};
@@ -442,9 +529,18 @@ pop(orig?'Edit app':'Add app',`<form id="editor" class="adminform">
 <datalist id="categories">${choices.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
 </div>
 <fieldset><legend>Availability</legend><div class="radio">${[['paid','Paid'],['free','Free'],['foss','Free Open Source'],['soon','Coming soon']].map(([k,text])=>`<label><input type="radio" name="offer" value="${k}" ${status===k?'checked':''}><span>${text}</span></label>`).join('')}</div></fieldset>
-<div class="columns" id="paid">
+<div id="paid">
+<fieldset><legend>Pricing</legend><div class="radio price-modes">
+<label><input type="radio" name="priceMode" value="manual" checked><span>Manual</span></label>
+<label><input type="radio" name="priceMode" value="php" aria-label="Convert PHP to USD"><span>PHP → USD</span></label>
+<label><input type="radio" name="priceMode" value="usd" aria-label="Convert USD to PHP"><span>USD → PHP</span></label>
+</div></fieldset>
+<div class="columns">
 <label>Price in PHP (₱)<input name="php" inputmode="decimal" type="number" min="0.01" step="0.01" max="999999999" placeholder="499.00" value="${esc(php)}" required></label>
 <label>Price in USD ($)<input name="usd" inputmode="decimal" type="number" min="0.01" step="0.01" max="999999999" placeholder="9.99" value="${esc(usd)}" required></label>
+</div>
+<div class="rate-info"><small class="rate-status" role="status" hidden></small><button type="button" class="rate-refresh" hidden>Refresh rate</button></div>
+<small class="price-hint"></small>
 </div>
 <label id="free">Download link<input name="download" type="url" placeholder="https://" value="${esc(download)}" required></label>
 <div id="foss">
@@ -495,11 +591,13 @@ movieBox.scrollIntoView({block:'nearest'});
 };
 f.movie.oninput=clearPlayer;if(f.keepClip)f.keepClip.onchange=clearPlayer;
 clearPlayer();
+const pricing=priceEditor(form);
 const sync=()=>{
 for(const mode of ['paid','free','foss']){
 const area=q('#'+mode,form);area.hidden=f.offer.value!==mode && !(mode==='free' && f.offer.value==='foss');
 area.querySelectorAll('input').forEach(input=>input.disabled=area.hidden);
 }
+pricing.syncMode();
 };
 function renderShots(){
 q('#nshots').textContent=screenshots.length+' / 12';
@@ -548,7 +646,14 @@ if(!entry.publisher||!entry.support||(val('project')&&!entry.project)){err.textC
 if(entry.status==='free'||entry.status==='foss'){
 entry.download=clean(val('download'));if(!entry.download){err.textContent='Enter an HTTPS download URL.';return}
 }
-if(entry.status==='paid'){entry.php=Number(val('php'));entry.usd=Number(val('usd'))}
+if(entry.status==='paid'){
+  if(!pricing.calculate()){
+    err.textContent='Check your price and exchange rate, or choose Manual to enter both prices.';
+    q('#paid',form).scrollIntoView({block:'nearest'});
+    return;
+  }
+  entry.php=Number(val('php'));entry.usd=Number(val('usd'));
+}
 if(entry.video&&!video(entry.video)){err.textContent='Use a YouTube, Google Drive, Streamtape, MP4 or WebM HTTPS URL.';return}
 if(f.sample?.checked)entry.sample=true;
 submit.disabled=true;
@@ -602,16 +707,16 @@ q('button[type=submit]',form).disabled=true;
 await _0x27b('Edited '+_0x2ba[id]);location.hash=id;window.scrollTo(0,0);
 };
 }
-function _0x2cf(){
+function _0x2cf(withLog=true){
 _0x243();
 const files=new Map(_0x1e8);
-files.set('logs/editor-'+new Date().toISOString().replace(/[^0-9]/g,'')+'.txt',new Blob([_0x220()],{type:'text/plain'}));
+if(withLog)files.set('logs/editor-'+new Date().toISOString().replace(/[^0-9]/g,'')+'.txt',new Blob([_0x220()],{type:'text/plain'}));
 files.set('data/catalog.js',new Blob([io.catalog(_0x1a9())],{type:'text/javascript'}));
 return files;
 }
 function _0x2d6(){
 pop('Editor activity',`<div class="adminform editmain">
-<p>This browser’s last 250 editor events. No passwords, email addresses or customer activity are logged. Each catalog export includes a copy in the logs folder.</p>
+<p>This browser’s last 250 editor events. No passwords, email addresses or customer activity are logged. Local update ZIPs and folder saves include a copy in logs. GitHub pushes leave this activity on your device.</p>
 <pre>${esc([..._0x1fd].reverse().join('\n'))}</pre>
 <button class="secondary" data-admincmd="log">${g('Download',17)} Download log</button>
 <hr>
@@ -723,16 +828,87 @@ q('.cancel',panel).textContent='Close';
 finally{lock(false)}
 };
 }
+function backupWindow(){
+  pop('Download whole site as ZIP',`<form id="backupForm" autocomplete="off" class="adminform editmain">
+  <fieldset><legend>Source</legend>
+    <div class="radio backup-source">
+      <label><input type="radio" name="source" value="github" checked><span>GitHub</span></label>
+      <label><input type="radio" name="source" value="local"><span>Local folder</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="backup-git">
+    <small>Back up every file in the selected store folder at the latest commit. A blank folder includes the entire repository. A read-only Contents token is enough.</small>
+    ${_0x2e4()}
+  </fieldset>
+  <div class="backup-local" hidden>
+    <label class="drop-code">${g('FolderOpen',32)}<span>Choose your store folder</span>
+    <small id="backupName">Include the site files, admin and assets.</small>
+    <input type="file" name="directory" webkitdirectory multiple required disabled></label>
+    <small>The folder stays on this device. All files except Git history are included.</small>
+  </div>
+  <div class="draft-option"><label class="samplecheck"><input name="includeDraft" type="checkbox">Include my current draft</label>
+  <small>Replace the catalog in the ZIP with your draft and include its images. The source stays unchanged.</small></div>
+  <p class="progress" role="status"></p><p class="err" role="alert"></p>
+  <div class="bottomrow"><button class="secondary" type="button" id="cancelBackup" hidden>Cancel</button>
+  <button class="primary" type="submit">${g('Download',18)} Download site ZIP</button></div>
+  </form>`,'exporting');
+  const form=q('#backupForm'),fields=form.elements,git=q('.backup-git',form),local=q('.backup-local',form);
+  const error=q('.err',form),line=q('.progress',form),cancel=q('#cancelBackup',form);
+  const progress=msg=>{
+    const first=!line.textContent;
+    line.textContent=msg;
+    if(msg&&first)cancel.scrollIntoView({block:'nearest'});
+  };
+  const changeSource=()=>{
+    const remote=fields.source.value==='github';
+    git.disabled=git.hidden=!remote;
+    local.hidden=fields.directory.disabled=remote;
+    if(!remote)fields.token.value='';
+    progress('');error.textContent='';
+  };
+  fields.source.forEach(input=>input.onchange=changeSource);
+  fields.directory.onchange=()=>{
+    const files=fields.directory.files;
+    q('#backupName',form).textContent=files.length?files[0].webkitRelativePath.split('/')[0]+' · '+files.length+' files':'Choose your store folder';
+  };
+  form.onsubmit=async ev=>{
+    ev.preventDefault();
+    if(_0x212)return;
+    const auth=fields.source.value==='github'?_0x2eb(form):null;
+    const controller=new AbortController(),signal=controller.signal;
+    const includeDraft=fields.includeDraft.checked,folderFiles=fields.directory.files;
+    const controls=[...dialog.querySelectorAll('input,button')].filter(e=>!e.disabled&&e!==cancel);
+    _0x212=true;
+    controls.forEach(el=>el.disabled=true);
+    cancel.hidden=false;cancel.onclick=()=>controller.abort();
+    error.textContent='';
+    try{
+      const draft=includeDraft?_0x2cf(false):null;
+      const {blob,count,revision}=await io.wholeSite({auth,folderFiles,draft,signal},progress);
+      io.download(blob,'Media-Xource-Site-'+(revision||'local')+(includeDraft?'-draft':'')+'.zip');
+      _0x219('Downloaded store backup ('+count+' files)');
+      close();toast('Site ZIP ready · '+count+' files');
+    }catch(errorInfo){
+      progress('');
+      if(signal.aborted)progress('Backup cancelled.');
+      else error.textContent=errorInfo.message;
+    }finally{
+      controls.forEach(el=>el.disabled=false);
+      cancel.hidden=true;_0x212=false;
+    }
+  };
+}
 function _0x307(push=false){
 pop(push?'Push to GitHub':'Save changes',`<div class="adminform editmain">
-<div class="saveinfo">${_0x1b0.length} apps · 3 store pages · Email settings · ${_0x1e8.size} uploaded images · Editor log</div>
+<div class="saveinfo">${_0x1b0.length} apps · 3 store pages · Email settings · ${_0x1e8.size} draft images</div>
 <div class="save-local" ${push?'hidden':''}><p>Drafts appear in this editor only. Apply your changes to the store with one of these options.</p>
 ${window.showDirectoryPicker?'<button class="saveoption" data-admincmd="folder">'+g('FolderOpen',24)+'<span><b>Save to store folder</b><small>Choose your Store folder to update its catalog, store pages and images.</small></span></button>':''}
 <button class="saveoption" data-admincmd="zip">${g('FileArchive',24)}<span><b>Download update ZIP</b><small>Includes the catalog, email settings, store pages, uploaded images and log. Extract inside Store and replace matching files.</small></span></button>
+<button class="saveoption" data-admincmd="backup">${g('Download',24)}<span><b>Download whole site as ZIP</b><small>Back up the storefront, admin, catalog and assets from GitHub or a local folder.</small></span></button>
 </div><details ${push?'open':''}><summary>${g('CloudUpload',23)} Save to a GitHub repository</summary>
 <form id="repository" autocomplete="off">
 ${_0x2e4()}
-<small>Your token is used only for this push. The catalog, email settings, guides, images and log go to your existing store in one commit. Only the repository, branch and folder are remembered.</small>
+<small>Only new or changed files are sent. App details, prices, pages and email settings share one catalog file. The editor log stays local. Only the repository, branch and folder are remembered.</small>
 <button class="primary" type="submit">${g('CloudUpload',18)} Push to GitHub</button>
 </form>
 </details>
@@ -740,12 +916,16 @@ ${_0x2e4()}
 </div>`,'exporting');
 q('#repository').onsubmit=ev=>{
 ev.preventDefault();const auth=_0x2eb(ev.target);
-if(confirm('Push apps, email settings, guides, images and the editor log to '+auth.repo+'/'+auth.folder+' on branch '+auth.branch+'?'))_0x30e('repo',auth);
+if(confirm('Publish only the changed catalog and new or updated images to '+auth.repo+'/'+auth.folder+' on branch '+auth.branch+'?'))_0x30e('repo',auth);
 };
 }
 async function _0x30e(mode,auth){
 if(_0x212)return;
-const err=q('.err',dialog),line=q('.progress',dialog),progress=msg=>line.textContent=msg;
+const err=q('.err',dialog),line=q('.progress',dialog),progress=msg=>{
+  const first=!line.textContent;
+  line.textContent=msg;
+  if(msg&&first)line.scrollIntoView({block:'nearest'});
+};
 const key=mode==='repo'?auth.repo+'@'+auth.branch+(auth.folder?'#'+auth.folder:''):'folder',versions=[window.MX_SITE,_0x1a9(),_0x1e1];
 if(_0x204[key])versions.push(_0x204[key]);
 err.textContent='';progress('Preparing update…');_0x212=true;
@@ -753,15 +933,16 @@ const buttons=dialog.querySelectorAll('button');buttons.forEach(b=>b.disabled=tr
 try{
 const root=mode==='folder'?await window.showDirectoryPicker({mode:'readwrite'}):null;
 _0x219(mode==='repo'?'Repository update requested':mode==='folder'?'Folder update requested':'ZIP export requested');
-const files=_0x2cf();let message;
+const files=_0x2cf(mode!=='repo');let message;
 if(mode==='zip'){
 io.download(await io.archive(files),'Media-Xource-Update.zip');
 message='Your update ZIP is ready.';
 }else{
 if(mode==='repo'){
-const sha=await io.commit(auth,files,versions,progress);
+const {sha,uploaded,reused,skipped}=await io.commit(auth,files,versions,progress);
 _0x2f2(auth);
-message='Changes saved in commit '+sha+'.';
+message=sha?'Uploaded '+uploaded+(reused?' · Reused '+reused:'')+' · Skipped '+skipped+' · Commit '+sha:
+'Already up to date. No files uploaded and no commit created.';
 }else{
 await io.saveTo(root,files,versions);
 message='Store folder updated. Refresh the storefront to see the changes.';
@@ -774,6 +955,7 @@ progress('');
 if(error.name!=='AbortError'){
 _0x219(error.code==='DIFFERENT_CATALOG'?'Different catalog detected. Update stopped before writing ('+mode+').':'Update did not complete ('+mode+')');
 err.textContent=error.name==='NotFoundError'?'Select the Store folder that contains data/catalog.js.':error.message;
+err.scrollIntoView({block:'nearest'});
 }
 }finally{_0x212=false;buttons.forEach(b=>b.disabled=false)}
 }
@@ -794,6 +976,7 @@ await _0x27b('Rearranged the app catalog',false,false,'App order saved to draft.
 break;
 case 'email':_0x297();break;
 case 'code':_0x300();break;
+case 'backup':backupWindow();break;
 case 'undo':
 if(_0x258){
 _0x1b0=_0x258.apps;_0x1e8=_0x258.files;
