@@ -109,3 +109,34 @@
 @media(hover:hover){
  .card:hover{transform:translateY(-2px);box-shadow:0 4px 14px #18356510,0 1px 4px #162d5508}
 }
+
+/* Keep all five availability choices visible alongside the category and view controls. */
+.toolbar .types button{white-space:nowrap}
+.toolbar .types button:focus-visible{outline-offset:0}
+.toolbar .catalog-actions{display:flex;align-items:center;gap:inherit}
+.toolbar .catalog-actions:has(> button:not([hidden])){flex-shrink:0}
+.toolbar .catalog-actions:not(:has(> button:not([hidden]))){display:none}
+@media(max-width:1040px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 9px}
+ .toolbar .title{grid-column:1;grid-row:1}
+ .toolbar .tools{display:contents}
+ .toolbar .filter{grid-column:2;grid-row:1}
+ .toolbar .switch{grid-column:3;grid-row:1}
+ .toolbar .types{grid-column:1/-1;grid-row:2;width:100%;margin:0;justify-self:stretch}
+ .toolbar .types button{flex:1 0 auto}
+}
+@media(max-width:700px){
+ .toolbar .filter{min-width:39px;justify-content:center;padding-inline:9px}
+ .toolbar .filter span,.toolbar .filter svg:last-of-type{display:none}
+ .toolbar .filter svg:first-child{display:block}
+ .toolbar .types button{padding-inline:6px;font-size:.82rem}
+}
+@media(max-width:500px){
+ .toolbar{gap:10px 6px}
+ .toolbar .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;height:auto}
+ .toolbar .types button{min-height:36px;padding:4px;font-size:.81rem}
+ .toolbar .types button:is([data-type=foss],[data-type=paid],[data-type=soon]){grid-column:span 2}
+}
+@media(max-width:365px){
+ .toolbar .types button{font-size:.76rem;padding-inline:2px}
+}

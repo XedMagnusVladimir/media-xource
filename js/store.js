@@ -112,6 +112,13 @@ _0x19b('#currency').onchange=ev=>{_0x1e8=ev.target.value;_0x2b3(false)};
 const _0x2ba=()=>`<div class="search" role="search">${_0x1a9('Search',23)}
 <input id="query" type="search" placeholder="Search for apps" aria-label="Search for apps" autocomplete="off" maxlength="120" value="${_0x1a2(_0x243)}">
 <button data-act="clear" aria-label="Clear search" class="square" ${_0x243?'':'hidden'}>${_0x1a9('X')}</button><kbd ${_0x243?'hidden':''}>/</kbd></div>`;
+const availability=[
+  {key:'',label:'All',title:'All apps'},
+  {key:'free',label:'Free',title:'Free apps'},
+  {key:'foss',label:'Free Open Source'},
+  {key:'paid',label:'Paid',title:'Paid apps'},
+  {key:'soon',label:'Coming Soon'}
+];
 function _0x2c1(compact) {
 const cats=[...new Set(_0x219.map(a=>a.category))].sort();
 if(!cats.includes(_0x24a))_0x24a='';
@@ -120,7 +127,7 @@ ${compact?`<div class="compact">${_0x2ba()}</div>`:`<div class="hero"><h1>Media-
 <section aria-labelledby="resultsTitle"><div class="toolbar">
 <div class="title"><h2 id="resultsTitle">All apps</h2><span id="count" aria-live="polite"></span></div>
 <div class="tools"><div class="types" role="group" aria-label="Availability">
-<button data-type="">All</button><button data-type="free">Free</button><button data-type="foss">Free Open Source</button>
+${availability.map(({key,label})=>`<button type="button" data-type="${key}" aria-controls="results">${label}</button>`).join('')}
 </div><label class="filter">${_0x1a9('SlidersHorizontal',17)}<span>${_0x1a2(_0x24a||'All categories')}</span>${_0x1a9('ChevronDown',16)}
 <select id="category" aria-label="Filter by category"><option value="">All categories</option>${cats.map(c=>`<option value="${_0x1a2(c)}" ${c===_0x24a?'selected':''}>${_0x1a2(c)}</option>`).join('')}</select></label>
 <div class="switch" role="group" aria-label="App view"><button title="Grid view" aria-label="Grid view" data-view="grid">${_0x1a9('Grid2X2',19)}</button><button title="List view" aria-label="List view" data-view="list">${_0x1a9('List',21)}</button></div></div>
@@ -137,7 +144,8 @@ const found=_0x219.filter(a=>(!_0x227||_0x227===a.status) && (!_0x24a||a.categor
 const size=_0x23c==='grid'?15:10;
 const total=Math.ceil(found.length/size);
 _0x235=Math.max(1,Math.min(_0x235,total));
-_0x19b('#resultsTitle').textContent=_0x243.trim()?'Search results':_0x24a||(_0x227==='free'?'Free apps':_0x227==='foss'?'Free Open Source':'All apps');
+const selected=availability.find(option=>option.key===_0x227)||availability[0];
+_0x19b('#resultsTitle').textContent=_0x243.trim()?'Search results':_0x24a||selected.title||selected.label;
 _0x19b('#count').textContent=found.length;
 _0x19b('[data-act=clear]').hidden=!_0x243;
 _0x19b('kbd').hidden=!!_0x243;

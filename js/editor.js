@@ -68,7 +68,10 @@ bar=document.createElement('div');bar.id='selection';out.before(bar);
 let toggle=q('#selectMode');
 if(!toggle){
 toggle=document.createElement('button');toggle.id='selectMode';toggle.type='button';
-q('.title').append(toggle);
+const actions=document.createElement('div');
+actions.className='catalog-actions';
+actions.append(toggle);
+q('.title').append(actions);
 }
 let reorder=q('#orderMode');
 if(!reorder){
@@ -292,6 +295,86 @@ return _0x1ef.get(path);
 menu:_0x282,status:_0x290,
 editButton(a){return `<button class="editbutton" data-edit="${esc(a.id)}" aria-label="Edit ${esc(a.name)}" title="Edit ${esc(a.name)}">${g('Pencil',16)}</button>`}
 };
+// Resume only this editor in the tab that completed the sign-in form.
+// The marker contains no login information or GitHub authorization.
+const sessionKey='mx-editor-session:'+_0x1be;
+let editorMarker='';
+function clearEditorSession(){
+  editorMarker='';
+  try{sessionStorage.removeItem(sessionKey)}catch{}
+  try{
+    if(history.state?.mxEditor){
+      const state={...history.state};
+      delete state.mxEditor;
+      history.replaceState(state,'');
+    }
+  }catch{}
+}
+function rememberEditor(){
+  try{
+    const marker=_0x1cc()+_0x1cc();
+    sessionStorage.setItem(sessionKey,marker);
+    history.replaceState({...history.state,mxEditor:marker},'');
+    editorMarker=marker;
+  }catch{
+    clearEditorSession();
+    toast('Tab storage is unavailable. Refreshing will require signing in again.');
+  }
+}
+function readEditorSession(){
+  try{
+    const value=sessionStorage.getItem(sessionKey);
+    return value && value===history.state?.mxEditor ? value : '';
+  }catch{return ''}
+}
+// In-page links create new history entries. Preserve the tab association
+// there as well, including app details and store policy pages.
+window.addEventListener('hashchange',()=>{
+  if(!_0x20b||!editorMarker)return;
+  try{
+    if(sessionStorage.getItem(sessionKey)===editorMarker && history.state?.mxEditor!==editorMarker)
+      history.replaceState({...history.state,mxEditor:editorMarker},'');
+  }catch{}
+});
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted||!_0x20b||!editorMarker)return;
+  if(readEditorSession()!==editorMarker)location.reload();
+});
+async function openEditor(){
+let saved;
+try{saved=await _0x22e()}catch{toast('Local storage unavailable. Export your work before closing.')}
+if(saved && saved.schema!==2){
+const normalize=window.MX_NORMALIZE;
+saved={...saved,...normalize(saved.apps),base:normalize(saved.base),baseline:normalize(saved.baseline||saved.base),
+last:Object.fromEntries(Object.entries(saved.last||{}).map(([key,s])=>[key,normalize(s)]))};
+}
+if(saved && _0x1da(saved.apps,_0x19b) && _0x1da(saved.pages,window.MX_SITE.pages)){
+_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();
+}else if(saved){
+const same=_0x1da(saved.base,window.MX_SITE)||Object.values(saved.last||{}).some(a=>_0x1da(a,window.MX_SITE));
+if(!same)_0x219('Loaded catalog differs from last known copy. Draft review requested.');
+if(same||confirm('The store catalog has changed. Restore your earlier browser draft? Cancel opens the current store catalog.')){
+_0x1b0=saved.apps;_0x1a2=saved.pages;_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();toast('Restored your local draft');
+}else{await _0x235()}
+}
+document.body.classList.remove('locked');_0x20b=true;window.MX.start(_0x29e,_0x1b0,_0x1a2);
+}
+async function startEditor(){
+  editorMarker=readEditorSession();
+  if(!editorMarker){
+    clearEditorSession();
+    _0x2a5();
+    return;
+  }
+  try{
+    await openEditor();
+  }catch{
+    clearEditorSession();
+    _0x20b=false;
+    _0x2a5();
+    q('#login .err').textContent='Could not restore your editor session. Please sign in again.';
+  }
+}
 function _0x2a5(){
 document.body.classList.add('locked');
 q('#content').innerHTML=`<section class="login panel">
@@ -314,23 +397,8 @@ if(!await _0x227(form.elements.username.value,pass.value)){
 _0x219('Sign-in declined');pass.value='';pass.focus();err.textContent='Incorrect username or password.';return;
 }
 pass.value='';_0x219('Signed in');
-let saved;
-try{saved=await _0x22e()}catch{toast('Local storage unavailable. Export your work before closing.')}
-if(saved && saved.schema!==2){
-const normalize=window.MX_NORMALIZE;
-saved={...saved,...normalize(saved.apps),base:normalize(saved.base),baseline:normalize(saved.baseline||saved.base),
-last:Object.fromEntries(Object.entries(saved.last||{}).map(([key,s])=>[key,normalize(s)]))};
-}
-if(saved && _0x1da(saved.apps,_0x19b) && _0x1da(saved.pages,window.MX_SITE.pages)){
-_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();
-}else if(saved){
-const same=_0x1da(saved.base,window.MX_SITE)||Object.values(saved.last||{}).some(a=>_0x1da(a,window.MX_SITE));
-if(!same)_0x219('Loaded catalog differs from last known copy. Draft review requested.');
-if(same||confirm('The store catalog has changed. Restore your earlier browser draft? Cancel opens the current store catalog.')){
-_0x1b0=saved.apps;_0x1a2=saved.pages;_0x1e8=saved.files;_0x204=saved.last||{};_0x1e1=saved.baseline||saved.base;_0x243();toast('Restored your local draft');
-}else{await _0x235()}
-}
-document.body.classList.remove('locked');_0x20b=true;window.MX.start(_0x29e,_0x1b0,_0x1a2);
+await openEditor();
+rememberEditor();
 }catch(error){err.textContent=error.message}finally{submit.disabled=false}
 };
 }
@@ -739,7 +807,11 @@ case 'export':_0x307();break;
 case 'zip':case 'folder':await _0x30e(b.dataset.admincmd);break;
 case 'history':_0x2d6();break;
 case 'log':io.download(new Blob([_0x220()],{type:'text/plain'}),'Media-Xource-Editor-Log.txt');break;
-case 'logout':_0x219('Signed out');location.reload();break;
+case 'logout':
+_0x20b=false;
+clearEditorSession();
+_0x219('Signed out');
+location.reload();break;
 case 'reset':
 if(confirm('Discard local edits and return to the catalog loaded when this page opened?')){
 _0x1b0=_0x19b;_0x1a2=window.MX_SITE.pages;_0x1e1=window.MX_SITE;_0x204={};await _0x27b('Restored initial catalog',true);
@@ -750,5 +822,5 @@ _0x1b0=_0x1b0.filter(a=>!a.sample);await _0x27b('Removed sample listings',true);
 }break;
 }
 });
-_0x2a5();
+startEditor();
 })();
