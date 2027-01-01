@@ -53,7 +53,7 @@
 .price,.price.foss,.grid .price{border-radius:7px;min-height:26px;font-size:.805rem;padding:4px 10px}
 .price.paid{color:#075ea8;background:var(--accent-soft)}
 .price.foss{color:#07654f;background:#e4f6ef}
-.grid .appicon,.list .appicon{filter:drop-shadow(0 3px 4px #172e5118)}
+.grid .appicon,.list .appicon{filter:drop-shadow(0 3px 4px #172e5118);border-radius:20%}
 .list{gap:11px}
 .list .cardlink{padding-block:19px}
 .list .meta h3{font-size:1.125rem}
